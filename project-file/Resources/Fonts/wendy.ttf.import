@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://w07o660wvh0j"
-path="res://.godot/imported/wendy.ttf-9efaa12f3a837a88d620beee62cbf8f0.fontdata"
+path="res://.godot/imported/wendy.ttf-d9176ed1938f7f2c508a4cff034ada37.fontdata"
 
 [deps]
 
-source_file="res://wendy.ttf"
-dest_files=["res://.godot/imported/wendy.ttf-9efaa12f3a837a88d620beee62cbf8f0.fontdata"]
+source_file="res://Resources/Fonts/wendy.ttf"
+dest_files=["res://.godot/imported/wendy.ttf-d9176ed1938f7f2c508a4cff034ada37.fontdata"]
 
 [params]
 

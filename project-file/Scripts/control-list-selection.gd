@@ -1,39 +1,36 @@
 extends Control
 
 ## What's new?
-# I stopped being lobotomized and fixed visual opacity interaction when moving OOB for both upwards
-# and downwards movement. This honestly shouldn't have taken as long as it did, and yeah, in my eyes
-# I **did** kind of neglect my website by being functionally absent because of this in-between my
-# life stuff, but in my defense...
+# Added some BBCode styling and animating on labels. This is the point where my cheap hardware
+#   starts to be starved of resources a bit when playtesting uncompiled code.
 #
-# I was busy!
+# Also added 'shadowing for labels' by making a new VBoxContioner instance and adding it in-scene
+#   and making it a lower render priority than the list we already have by making it a higher-up
+#   sibling in the scene tree. Slows my computer even more, but looks nice.
 #
-# ...ahem.
+# There's a bug here: If the user adds a label, bad formatting can mess up visuals. I can just
+#   add a sweep for that in-code so that there's no possible mistakes for any party (including
+#   myself).
 #
-# This marks a completed milestone for this script! The only other part I could see being difficult
-# right now is the BBCode stuff, but that just seems like adding a pass after generating
-# before/after labels in _ready() - it's unlikely that it'll challenge how I think about this
-# script's code.
+# Wait, that was everything in my base set. There's some elegancy-related blindspots in my code, but
+#   it's good enough to start handling polishing (I want more variety, so I won't be doing that for
+#   now). The "move diagonally" tidbit should be its own scene and logic, honestly.
 #
-# BEFORE DOING A COMMIT, I want to clean up all this garbage code and to make sure this script is 
-# easily sightreadable when auditing. This means grouping up top variables properly, making sure
-# there's no serious clutter with new code, and generally being happy with everything you're seeing.
-# No dumb print calls or excessive vulgarity allowed.
-#
-# If you're seeing this, it means I've done a good job with cleanup, alongside you should start
-# seeing more decent structuring with my code moving forwards.
+# The FINAL thing to do here is to just confirm that UX/Label scene changing works. After that,
+#   it'll be time to start what's next in the README.md file (a scrolling BG dev test scene).
 
 ## Important notes:
-# The minimum size of the list to be designed around should always be 2 or greater.
-# This script uses math without a check for selectors being out-of-bounds of what labels literally
-# exist, so MAKE SURE _before_copies_amt and _after_copies_amt is bigger than the total amt for vars
-#   like _opacity_base_list_fully_opaque_quantity that are used to guage what range of stuff to
+# - The minimum size of the list to be designed around should always be 2 or greater.
+# - This script uses math without a check for selectors being out-of-bounds of what labels literally
+#   exist, so MAKE SURE _before_copies_amt and _after_copies_amt is bigger than the total amt for
+#   vars like _opacity_base_list_fully_opaque_quantity that are used to guage what range of stuff to
 #   select for opacity change animation!
+#   v
 #   See LIST'S LABEL GENERATION AND OPACITY MANAGEMENT CUTOMIZATION (NON-BBCODE STUFF) for vars.
+# ---------------------------------------------------------------------------------------------------
 
 ##TODO:
-# This prototype is taking much longer than an hour.
-# This seems easy, but it's been a WHILE since I did this.
+# This prototype is taking much longer than an hour. < Hah. An hour. It's been like 2 weeks.
 #
 # v Add controls: Make 'confirm' do a thing
 # v Read up/down
@@ -46,26 +43,28 @@ extends Control
 #   v Adjust VBox list up by 2x its size (calculate float at runtime - on ready)
 #   v Have a ghAstLY vIiIibe to the full list by messing with opacity
 #		v This is in "_process_pulse_update_visuals_labels_opacity()"
-#   > Add border around text
-#   - ooo I see some BBCode, I wanna experiment and animate the text, too
-#   - See if we can get the labels to move diagonally like it's a game menu? like "\"
+#   v Add border around text
+#   v ooo I see some BBCode, I wanna experiment and animate the text, too
+#   x See if we can get the labels to move diagonally like it's a game menu? like "\"
+#       x Reason: This should be its own scene, not this one.
 #
-# > Test how behaviour works with different list sizes
+# v Test how behaviour works with different list sizes
 #   v Behaviour is perfect as pertains to cursor selection and list physically moving!
-#   - Make sure BBCode and opacity works perfectly (lists should ALWAYS be 2 or greater in count)
+#   v Make sure BBCode and opacity works perfectly (lists should ALWAYS be 2 or greater in count)
 #
 # NOTE: Make sure to only use scancodes in input map!! You're using a custom XKB layout!
-#
-# Stuff to do during polish round:
+
+
+## Stuff to do during polish round:
 # - Tweak list easing variables to be feel smoother
 #		- (less snappy(?), but still responsive?? I need a better vernacular for this)
 # - If holding arrows, start auto-moving.
 # - Add a shadowed VBox BG generated during runtime because it's awesome and adds
 #		- much-needed contrast + depth
+# - Stop using white text on white background.
+# - SFX design
 # - Start studying easing functions (I'll probably just have them noted somewhere)
 # - Start studying exit codes and apply them properly in this project.
-
-# Much better.
 
 # These variables are mostly grouped by what general function/purpose they serve in this script.
 
@@ -85,6 +84,8 @@ var _current_cursor_pos : int = 0 # Hope I don't need to say this, but 0 is the 
 @export var _label_script : Script
 # Given to all labels while calling _ready(). Currently used to set current font to wendy.ttf
 @export var _label_theme : Theme
+# Used for shadowed vbox labels. Needed to make text show, and undecided if should use on og vbox.
+var _label_font_size : int = 36 # px measurement
 # ---- END OF COMPLEX STUFF ---
 
 # UX-specific vars.
@@ -100,13 +101,13 @@ var _current_scene : String = "res://list_selection.tscn"
 var _label_quantity : int # Used to remember how big the list is (counts from 1)
 var _Labels : Array[RichTextLabel] # No array-specific naming convention at a glance sooooooooooooo
 # Used in _ready_visual_generate_primary_list_before_after() and _process_move_cursor_by()
-var _before_copies_amt : int = 3
+var _before_copies_amt : int = 2
 # Used in _ready_visual_generate_primary_list_before_after() and _process_move_cursor_by()
-var _after_copies_amt : int = 5
+var _after_copies_amt : int = 3
 # Intended to make the script more customizable after I polish it, but this currently does nothing.
 var _should_make_ready_overwrite_opaque_quantity : bool = true
 # Sets itself _label_quantity, uses value set here if above var is false. Untested. Adds to below.
-var _opacity_base_list_fully_opaque_quantity : int = 2
+var _opacity_base_list_fully_opaque_quantity : int = 3
 # Customizable, but untested for robustness. Added to _func_scope_opaque/transparency_range_amt.
 var _opacity_list_look_behind_opaque : int = 0
 # Customizable, but untested for robustness. Added to _func_scope_transparency_range_amt.
@@ -116,6 +117,19 @@ var _opacity_list_look_ahead_opaque : int = 0
 # Customizable, but untested for robustness. Added to _func_scope_transparency_range_amt.
 var _opacity_list_look_ahead_transparent : = 2
 # --- END OF LABEL GENERATION AND OPACITY MANAGEMENT CUTOMIZATION (NON-BBCODE STUFF) ---
+
+# text
+
+## --- SHADOW VBOXCONTAINER STUFF ---
+@export var _Shadow_VBoxContainer : VBoxContainer # Change of strategy. I need to make this work.
+var _position_offset_Shadow_VBoxContainer : Vector2 = Vector2(4.0, 6.0)
+var _shadow_text_color : Color = Color( # Intended to be the same as _bbcode_outline_color. Editable
+	003.0/255.0,
+	005.0/255.0,
+	017.0/255.0,
+	255.0/255.0
+)
+# --- END OF SHADOW VBOXCONTAINER STUFF ---
 
 # Animation handling during _process(). These adjust position every frame, functionally animating.
 
@@ -136,8 +150,33 @@ var _var_ease_out_exp : float = 2.5
 
 # --- END OF LIST CONTAINER MOVEMENT HANDLING ---
 
+# BBCode. I have to type this comment here to make this easier to glance at. This style is flawed.
 
- 
+## --- BBCODE HANDLING ---
+
+# Text styling
+var _bbcode_outline_size : float = 15.0
+var _bbcode_outline_color : Color = Color( # Format: RGBA, Alpha Opacity. This is very dark blue.
+	003.0/255.0,
+	005.0/255.0,
+	017.0/255.0,
+	255.0/255.0
+)
+
+# Animating
+var _bbcode_shake_rate : float = 1.0
+var _bbcode_shake_level : float = 9.0
+var _bbcode_shake_connected : int = 0 # Boolean. 1 = All chars move in sync, 0 = Non-uniform
+var _bbcode_tornado_radius : float = 0.
+var _bbcode_tornado_frequency : float = 2.0
+var _bbcode_tornado_connected : int = 0 # Boolean. 1 = All chars move in sync, 0 = Non-uniform
+# --- END OF BBCODE HANDLING ---
+
+
+
+
+
+## --- MAIN CODE --- 
 
 # System function. This is where all initializing code is run before the session starts.
 func _ready() -> void:
@@ -161,8 +200,23 @@ func _ready() -> void:
 	_VBoxContainer.position.y -= (_label_quantity * _before_copies_amt * _VBox_move_by_amt)
 	_desired_VBox_pos -= (_label_quantity * _before_copies_amt * _VBox_move_by_amt)
 	
+	# Sets _old_Shadow_VBoxContainer for the first time.
+	# I need to do some extra work in the label generation here for text to be visible, it seems.
+	_ready_create_echoed_text_shadow_with_bbcode_applied()
+#	_remember_son_dying_is_gay()
+#	_old_ready_create_echoed_text_shadow_with_bbcode_applied()
+#	_text_vbox.position = (
+#		_VBoxContainer.position
+#		+ _position_offset_Shadow_VBoxContainer
+#		)
+	#printerr(_VBoxContainer.position)
+	#print(_old_Shadow_VBoxContainer.position)
+	
 	# Self-explanatory. Needs to be after list generation.
 	_ready_set_opacity_on_all_labels_to_zero()
+	
+	# Makes the text flashier using BBCode formatting (HTML-like) tags. There's docs available here.
+	_ready_set_bbcode_formatting_on_all_labels() # This is eating resources :(
 	
 	# Needs to be after setting labels opacity to zero.
 	if _should_make_ready_overwrite_opaque_quantity:
@@ -196,7 +250,7 @@ func _ready() -> void:
 # System function. This is where the main session happens.
 func _process(_delta: float) -> void:
 	
-	## --- START OF INPUTS SECTION ---
+	# --- START OF INPUTS SECTION ---
 	if Input.is_action_just_pressed("up"):
 		# _move_cursor_by handles UX and _VBox positioning, _opacity handles animation management
 		_process_pulse_update_visuals_labels_opacity(_process_move_cursor_by(-1), -1)
@@ -255,30 +309,15 @@ func _process(_delta: float) -> void:
 		_var_ease_out_exp,
 		_delta
 	)
-	pass
-
-# This is a good idea for fast troubleshooting, but this is something to add during polishing.
-#func _test():
-#	printerr("control-list-selection.gd:
-#	_process_pulse_update_visuals_labels_opacity():
-#	_should_mask_list_for_infinite_wrapping_effect:
-#	_move_direction == -1:
-#	!is_instance_valid:
-#		Read these errors carefully, this message only checks for one problem at a time!
-#		
-#		You don't have enough space to work with labels' opacity management!
-#		Add more space by adding to the following variable(s):")
-#	print("						_after_copies_amt")
-#	printerr("Here's the space this value is a part of:")
-#	print("						(_after_copies_amt * label_quantity) + 'end of list adjustment': ", 
-#								_after_copies_amt * _label_quantity 
-#								+ (_before_copies_amt * _label_quantity)
-#								+ (_label_quantity -1)
-#		)
-#	printerr("Here's the amount you need to add for this script to work:")
-#	print("						", _opacity_base_list_fully_opaque_quantity
-#		+ _opacity_list_look_ahead_opaque + _opacity_list_look_ahead_transparent
-#		)
+	
+	# Nothing urgent to note.
+	_Shadow_VBoxContainer.position = (
+		_VBoxContainer.position
+		+ _position_offset_Shadow_VBoxContainer
+		)
+	
+	# Handles _Shadow_VBoxContainer's opacity changing. A very blunt function.
+	_handle_shadow_vbox_opacity()
 	pass
 
 # Done - This generates extra labels in _ready()
@@ -313,6 +352,7 @@ func _ready_visual_generate_primary_list_before_after() -> void:
 		for n in _Labels:
 			var _instance_RichTextLabel = RichTextLabel.new()
 			_instance_RichTextLabel.fit_content = true
+			_instance_RichTextLabel.clip_contents = false
 			_instance_RichTextLabel.autowrap_mode = 0
 			var _temp_current_cycle_name = (
 				"Pre-list instance "+ str(_current_print_set) +" dot "+ str(n)
@@ -324,6 +364,10 @@ func _ready_visual_generate_primary_list_before_after() -> void:
 			_instance_RichTextLabel.theme = _label_theme
 			_instance_RichTextLabel.set_script(
 				_label_script # apparently better to use set_script() instead of .script = <Script>
+			)
+			_instance_RichTextLabel.set(
+				"default_font_size",
+				_label_font_size
 			)
 			_VBoxContainer.add_child(_instance_RichTextLabel)
 			_VBoxContainer.move_child(_VBoxContainer.get_child(
@@ -346,6 +390,7 @@ func _ready_visual_generate_primary_list_before_after() -> void:
 		for n in _Labels:
 			var _instance_RichTextLabel = RichTextLabel.new()
 			_instance_RichTextLabel.fit_content = true
+			_instance_RichTextLabel.clip_contents = false
 			_instance_RichTextLabel.autowrap_mode = 0
 			var _temp_current_cycle_name = (
 				"Post-list instance "+ str(_current_print_set) +" dot "+ str(n)
@@ -470,14 +515,137 @@ func _ready_set_opacity_on_desired_stuff() -> void:
 				) = (255.0/255.0)
 	pass
 
+# Done - Uses more resources.
+func _ready_set_bbcode_formatting_on_all_labels() -> void:
+	
+	# Now, potential blindspot: Having high values could cause text to go outside the label's...
+	#   render... block? I don't think I have the language to describe it, but you'll see what I 
+	#   mean if you use the default example tornado parameters: The text can't be rendered outside
+	#   of the label, so instead you'll see this visual clipping on rendered text. I don't have a
+	#   way to get past that limitation, but I think it's fine in this context.
+	
+	# Attempting to add labels now...
+	
+	for n in _VBoxContainer.get_child_count(false):
+		# You need to enable this before use.
+		_VBoxContainer.get_child(n).bbcode_enabled = true
+		
+		# Prepares formatted text
+		var _func_label_original_text = _VBoxContainer.get_child(n).text
+		var _func_label_preparation_text = (
+			"[outline_size=%s]" + # '%s" now has a unique color in scripts? Nice.
+			"[outline_color=%s]" +
+			"[tornado radius=%s freq=%s connected=%s]" +
+			"[shake rate=%s level=%s connected=%s]" +
+			"%s" +
+			"[/shake][/tornado][/outline_color][/outline_size]"
+		)
+		var _func_label_bbcode_friendly_outline_color : String = _bbcode_outline_color.to_html(true)
+		var _func_formatted_string = (
+			_func_label_preparation_text % [
+				_bbcode_outline_size,
+				_func_label_bbcode_friendly_outline_color,
+				_bbcode_tornado_radius,
+				_bbcode_tornado_frequency,
+				_bbcode_tornado_connected,
+				_bbcode_shake_rate,
+				_bbcode_shake_level,
+				_bbcode_shake_connected,
+				_func_label_original_text
+			]
+		)
+		
+		# Set the label being iterated to formatted string
+		_VBoxContainer.get_child(n).text = _func_formatted_string
+	pass
+
+# Done - Opacity handling happens in _process()_handle_shadow_vbox_opacity()
+func _ready_create_echoed_text_shadow_with_bbcode_applied() -> void:
+	
+	var _func_instance_shadowed_VBox = VBoxContainer.new()
+	add_child(_func_instance_shadowed_VBox)
+	_Shadow_VBoxContainer = _func_instance_shadowed_VBox
+	_Shadow_VBoxContainer.position = (
+		_VBoxContainer.position
+		+ _position_offset_Shadow_VBoxContainer
+	)
+	# Moves Shadow VBox earlier in the scene tree (Visually renders "_VBox..." in front of shadowed)
+	move_child(_Shadow_VBoxContainer, _VBoxContainer.get_index())
+	
+	for n in _VBoxContainer.get_child_count(false):
+		var _func_instance_RichTextLabel = RichTextLabel.new()
+		
+		_func_instance_RichTextLabel.bbcode_enabled = true
+		_func_instance_RichTextLabel.fit_content = true
+		_func_instance_RichTextLabel.autowrap_mode = TextServer.AUTOWRAP_OFF
+		_func_instance_RichTextLabel.name = "Shadow RichTextLabel n" + str(n)
+		_func_instance_RichTextLabel.clip_contents = false
+		_func_instance_RichTextLabel.set_theme(_label_theme)
+		_func_instance_RichTextLabel.set_script(_label_script)
+		_func_instance_RichTextLabel.current_opacity = 1.0 # Sholud instead be in _process()
+		_func_instance_RichTextLabel.desired_opacity = 1.0 # Should instead be in _process()
+		_func_instance_RichTextLabel.current_color = _shadow_text_color
+		# For some reason, this doesn't preserve full BBCode text. Could be due to above line.
+		var _func_preparation_text : String = (
+			"[outline_size=%s]" + # '%s" now has a unique color in scripts? Nice.
+			"[outline_color=%s]" +
+			"%s" +
+			"[/outline_color][/outline_size]"
+		)
+		var _func_label_bbcode_friendly_outline_color : String = _bbcode_outline_color.to_html()
+		var _func_final_text = (
+			_func_preparation_text % [
+				_bbcode_outline_size,
+				_func_label_bbcode_friendly_outline_color,
+				_VBoxContainer.get_child(n).text
+				]
+			)
+		_func_instance_RichTextLabel.text = _func_final_text
+		_Shadow_VBoxContainer.add_child(_func_instance_RichTextLabel)
+		pass
+	
+	
+	
+	# Old code. I guess I needed to finish initializing VBox before I could add child nodes properly
+	
+	
+#	var _func_instance_VBoxContainer = VBoxContainer.new()
+#	_func_instance_VBoxContainer.name = "VBox in the house like carpet"
+#	_Shadow_VBoxContainer.size = _VBoxContainer.size
+#	add_child(_func_instance_VBoxContainer)
+#	_Shadow_VBoxContainer = _func_instance_VBoxContainer
+#	
+#	for n in _VBoxContainer.get_child_count(false):
+#		var _instance_RichTextLabel = RichTextLabel.new()
+#		_instance_RichTextLabel.fit_content = true
+#		_instance_RichTextLabel.autowrap_mode = 0
+#		_instance_RichTextLabel.name = " AAAA " + str(n)
+#		_instance_RichTextLabel.text = "Test text aeiouuuuuuuuuuuuuuuvwxyzzzzzzzzzzzzzzzz"
+#		_instance_RichTextLabel.theme = _label_theme
+#		_instance_RichTextLabel.clip_contents = false
+#		_instance_RichTextLabel.custom_minimum_size.x = 1000.0
+#		_instance_RichTextLabel.set_script(_label_script)
+#		_instance_RichTextLabel.set("default_font_size", _label_font_size)
+#		
+#		# Might be that the engine doesn't like adding recursively before adding instances?? idk
+#		_func_instance_VBoxContainer.add_child(_instance_RichTextLabel)
+#		pass
+#	
+#	
+#	
+#	_Shadow_VBoxContainer.position = position
+#	
+#	print_tree_pretty()
+	pass
+
 # Done - Easing function used in _process (deltaTime stuff)
-func _handle_ease_out (
+func _handle_ease_out ( # -> void:
 	_ease_amt : float,
 	_ease_exp : float,
 	_delta : float # You mult by time passed between frames so that my gameplay looks the same for 
 	# you. (I plan around 60fps, it wouldn't be fair to 144fps users if an enemy moved faster per
 	# frame compared to me in a First Person Shooter, for example.)
-	):
+	) -> void:
 	
 	# If _VBox isn't where it wants to be...
 	if _VBoxContainer.position.y != _desired_VBox_pos:
@@ -497,7 +665,18 @@ func _handle_ease_out (
 				)
 	pass
 
-# Done - Boilerplatey, but Okayish code. It works.
+# Done - I could optimize this with smarter code, but it's really not needed here.
+func _handle_shadow_vbox_opacity () -> void:
+	
+	# Shadow VBoxContainer should have the same amount of labels as the foreground VBox. Obviously.
+	for n in _VBoxContainer.get_child_count(false):
+		_Shadow_VBoxContainer.get_child(n).current_opacity = (
+			_VBoxContainer.get_child(n).current_opacity
+		)
+		pass
+	pass
+
+# Done - Boilerplatey, but otherwise 'Okayish', acceptable code. It works.
 func _process_move_cursor_by( # Returns bool for _process_pulse_update_visuals_labels_opacity()
 	_cursor_move_amt : int
 	):
@@ -591,7 +770,7 @@ func _process_move_cursor_by( # Returns bool for _process_pulse_update_visuals_l
 		# _process_pulse_update_visuals_labels_opacity() doesn't need wrapping if it doesn't move.
 		return false
 
-# Done. Finally.
+# Done - It took some trial and error finding such an obvious solution.
 func _process_pulse_update_visuals_labels_opacity(
 	_should_mask_list_for_infinite_wrapping_effect : bool,
 	_move_direction # Can be an int (-1=up, +1=down), used for wrapping effect.
@@ -787,21 +966,6 @@ func _process_pulse_update_visuals_labels_opacity(
 				get_tree().quit(1)
 				
 				pass
-			
-			# Delete these comments on commit.
-			
-			# Makes sure there's no leftover labels when setting current_opacity. Bad idea?
-#			for o in _VBoxContainer.get_child_count(false):
-#				_VBoxContainer.get_child(o).current_opacity = (000.0/255.0)
-#				pass
-			
-			# I was wrong about selection method, I need to get the entire list adjusted for this.
-			
-			# I'm not focused enough right now to add checks, MAKE SURE you have enough space here.
-#			for n in (
-#				_VBoxContainer.get_child_count(false)
-#				):
-#				pass
 			
 			# Steal desired and current opacity on everything in range.
 			for n in _VBoxContainer.get_child_count(false) - _label_quantity:

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bsx3rfg7ldb46"]
 
-[ext_resource type="Script" uid="uid://cd1ny21v2yf1d" path="res://control-list-selection.gd" id="1_6n3pk"]
-[ext_resource type="Script" uid="uid://ch082j1p6mmj3" path="res://control-list-selection-label.gd" id="2_28iiq"]
-[ext_resource type="Theme" uid="uid://b6chulw7uh0eq" path="res://Theme_Font_Level_Select.tres" id="2_350vc"]
+[ext_resource type="Script" uid="uid://cd1ny21v2yf1d" path="res://Scripts/control-list-selection.gd" id="1_k0ckm"]
+[ext_resource type="Script" uid="uid://ch082j1p6mmj3" path="res://Scripts/control-list-selection-label.gd" id="2_b0vpd"]
+[ext_resource type="Theme" uid="uid://b6chulw7uh0eq" path="res://Themes/Theme_Font_Level_Select.tres" id="3_rt88k"]
 
 [node name="Node2D" type="Node2D" unique_id=1308900902]
 
@@ -35,58 +35,57 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.52156866)
 
-[node name="Control - List Select" type="Control" parent="." unique_id=2019501710 node_paths=PackedStringArray("_VBoxContainer")]
+[node name="Control - List Select" type="Control" parent="." unique_id=2019501710 node_paths=PackedStringArray("_Shadow_VBoxContainer", "_VBoxContainer")]
 layout_mode = 3
 anchors_preset = 0
 offset_left = -300.0
 offset_top = -60.0
 offset_right = -260.0
 offset_bottom = -20.0
-script = ExtResource("1_6n3pk")
-_label_script = ExtResource("2_28iiq")
-_label_theme = ExtResource("2_350vc")
+script = ExtResource("1_k0ckm")
+_label_script = ExtResource("2_b0vpd")
+_label_theme = ExtResource("3_rt88k")
+_Shadow_VBoxContainer = NodePath("Shadow_VBox")
 _VBoxContainer = NodePath("VBoxContainer")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control - List Select" unique_id=521334465]
 layout_mode = 0
-offset_right = 297.0
-offset_bottom = 40.0
+offset_right = 549.0
+offset_bottom = 72.0
 
 [node name="Label0" type="RichTextLabel" parent="Control - List Select/VBoxContainer" unique_id=1102180711]
+clip_contents = false
 layout_mode = 2
-theme = ExtResource("2_350vc")
+theme = ExtResource("3_rt88k")
 bbcode_enabled = true
-text = "This is a little text. Say hello, little text"
+text = "[shake rate=1.0 level=9.0 connected=0][tornado radius=0.5 freq=2.0 connected=0]This is a little text. Say hello, little text[/tornado][/shake]"
 fit_content = true
 autowrap_mode = 0
 autowrap_trim_flags = 0
-script = ExtResource("2_28iiq")
+script = ExtResource("2_b0vpd")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Control - List Select/VBoxContainer" unique_id=348204341]
+[node name="RichTextLabel" type="RichTextLabel" parent="Control - List Select/VBoxContainer" unique_id=2139582463]
+clip_contents = false
 layout_mode = 2
-theme = ExtResource("2_350vc")
-text = "Example text"
+theme = ExtResource("3_rt88k")
+bbcode_enabled = true
+text = "asdf thing example text"
 fit_content = true
-autowrap_mode = 0
-script = ExtResource("2_28iiq")
-
-[node name="RichTextLabel2" type="RichTextLabel" parent="Control - List Select/VBoxContainer" unique_id=1564306326]
-layout_mode = 2
-theme = ExtResource("2_350vc")
-text = "Example text"
-fit_content = true
-autowrap_mode = 0
-script = ExtResource("2_28iiq")
+script = ExtResource("2_b0vpd")
 
 [node name="Quit" type="RichTextLabel" parent="Control - List Select/VBoxContainer" unique_id=572544172]
+clip_contents = false
 layout_mode = 2
-theme = ExtResource("2_350vc")
+theme = ExtResource("3_rt88k")
 bbcode_enabled = true
 text = "Exit?"
 fit_content = true
 autowrap_mode = 0
-script = ExtResource("2_28iiq")
+script = ExtResource("2_b0vpd")
 target_load_path = "QUIT"
+
+[node name="Shadow_VBox" type="VBoxContainer" parent="Control - List Select" unique_id=1544474656]
+layout_mode = 0
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=236092780]
 offset_left = -357.0
