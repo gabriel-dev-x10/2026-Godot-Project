@@ -1,0 +1,345 @@
+[gd_scene format=3 uid="uid://vkji7bnqaonp"]
+
+[ext_resource type="Script" uid="uid://cd85j1xe81coc" path="res://Scenes/node-controller-menu-mock-1.gd" id="1_2vd01"]
+[ext_resource type="Shader" uid="uid://b8nyohtjljwan" path="res://Scenes/_shader_scrolling_effect_for_mock_menu_background.gdshader" id="1_13e02"]
+[ext_resource type="Texture2D" uid="uid://gcr1f8qt2rpb" path="res://Resources/Textures/_texture_menu_mock_1_background_scrolling.png" id="2_5xhox"]
+[ext_resource type="Shader" uid="uid://2odqcthru5cr" path="res://Scenes/_(old)_shader_menu_mock_1_scrolling_UI_red_stripe.gdshader" id="3_6h3bm"]
+[ext_resource type="Texture2D" uid="uid://dixlpetfouwnj" path="res://Resources/Textures/(old)_Red_Stripe.png" id="4_ihins"]
+[ext_resource type="Script" uid="uid://beo7efiwc8lqi" path="res://Scenes/move_red_stripe.gd" id="5_r1acs"]
+[ext_resource type="Shader" uid="uid://fxutnq8repih" path="res://Scenes/_demo_menu_mock1_background_tinting.gdshader" id="6_alsvg"]
+[ext_resource type="Shader" uid="uid://b8adp01olgx3x" path="res://Scenes/_shader_menu_mock_1_scrolling_UI_red_stripe.gdshader" id="6_kok35"]
+[ext_resource type="Texture2D" uid="uid://b026u3vh3rjmc" path="res://Resources/Textures/_Red_stripe.png" id="6_m6cie"]
+[ext_resource type="Texture2D" uid="uid://cw2ovux07r1tm" path="res://Resources/Textures/_Black_stripe.png" id="7_kok35"]
+[ext_resource type="Texture2D" uid="uid://b7j8m8cbnc2vk" path="res://Resources/Textures/_texture_text_sonic_menu.png" id="9_pn02c"]
+[ext_resource type="Texture2D" uid="uid://cyr60212j1dwe" path="res://Resources/Textures/_texture_label_menu_mock_1_main_START.png" id="10_wymvl"]
+[ext_resource type="Texture2D" uid="uid://bt31dt43wuqau" path="res://Resources/Textures/_texture_label_menu_mock_1_main_OPTIONS.png" id="11_iai3u"]
+[ext_resource type="Texture2D" uid="uid://brpnu35sfjjje" path="res://Resources/Textures/_texture_label_menu_mock_1_main_EXIT.png" id="12_hui6n"]
+[ext_resource type="Texture2D" uid="uid://jp4v4tqosao" path="res://Resources/Textures/_texture_mock_menu_1_start_bottombar.png" id="13_1g1o3"]
+[ext_resource type="Shader" uid="uid://bsicvvkvqxulc" path="res://Scenes/_shader_menu_mock_1_bottombar.gdshader" id="13_y7mpn"]
+[ext_resource type="Texture2D" uid="uid://d0mggnpgxahrr" path="res://Resources/Textures/_texture_mock_menu_1_start_label.png" id="14_qfkhu"]
+[ext_resource type="Texture2D" uid="uid://b55fles658bk5" path="res://Resources/Textures/_texture_mock_menu_1_options_label.png" id="15_7fsyu"]
+[ext_resource type="Texture2D" uid="uid://cx4iavpg0ocaw" path="res://Resources/Textures/_texture_mock_menu_1_options_bottombar.png" id="15_qfkhu"]
+[ext_resource type="Texture2D" uid="uid://dvqpue6afrpik" path="res://Resources/Textures/_texture_mock_menu_1_exit_label.png" id="16_y7mpn"]
+[ext_resource type="Texture2D" uid="uid://clg2cdqepnh3b" path="res://Resources/Textures/_texture_mock_menu_1_exit-bottombar.png" id="17_7fsyu"]
+[ext_resource type="Texture2D" uid="uid://cyveeu3663aev" path="res://Resources/Textures/_texture_menu_mock_1_sonic_ball_background_0001.png" id="20_6snp3"]
+[ext_resource type="Texture2D" uid="uid://cfdlrwbcxmvlq" path="res://Resources/Textures/_texture_menu_mock_1_sonic_ball_foreground_0001.png" id="20_ax0c0"]
+[ext_resource type="Texture2D" uid="uid://bjb4t23hdl4xv" path="res://Resources/Textures/_texture_menu_mock_1_sonic_ball_background_0002.png" id="21_alsvg"]
+[ext_resource type="Texture2D" uid="uid://cjdntflfmor4h" path="res://Resources/Textures/_texture_menu_mock_1_sonic_ball_foreground_0002.png" id="21_xhxye"]
+[ext_resource type="Texture2D" uid="uid://b334db74dy0nm" path="res://Resources/Textures/_texture_menu_mock_1_sonic_ball_background_0003.png" id="22_2vd01"]
+[ext_resource type="Texture2D" uid="uid://3rkya54b57rh" path="res://Resources/Textures/_texture_menu_mock_1_sonic_ball_foreground_0003.png" id="22_xiwg7"]
+[ext_resource type="Texture2D" uid="uid://dpp7u7p0db0kp" path="res://Resources/Textures/Start-WHITE.png" id="24_83vw5"]
+[ext_resource type="Texture2D" uid="uid://cvm02rjc4malg" path="res://Resources/Textures/Start-LABEL.png" id="25_er08v"]
+[ext_resource type="Texture2D" uid="uid://b43hhra821ro2" path="res://Resources/Textures/Options-WHITE.png" id="28_afxjx"]
+[ext_resource type="Texture2D" uid="uid://kl47u08e2lxd" path="res://Resources/Textures/Options-LABEL.png" id="29_ac87t"]
+[ext_resource type="Texture2D" uid="uid://ronabaxd74j8" path="res://Resources/Textures/Exit-White.png" id="32_oxnh8"]
+[ext_resource type="Texture2D" uid="uid://chy256s50mxsb" path="res://Resources/Textures/Exit-LABEL.png" id="33_0kojl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6h3bm"]
+shader = ExtResource("1_13e02")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oarud"]
+shader = ExtResource("3_6h3bm")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gsqns"]
+shader = ExtResource("6_alsvg")
+shader_parameter/greyscale_effect = 0.2
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h5b1g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_6snp3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_alsvg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_2vd01")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 1.2
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ab8qh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_ax0c0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_xhxye")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_xiwg7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ab8qh"]
+shader = ExtResource("6_kok35")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ihins"]
+shader = ExtResource("6_kok35")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lkuuw"]
+shader = ExtResource("13_y7mpn")
+shader_parameter/uv_scale = 1.0
+
+[node name="Node2D" type="Node2D" unique_id=1600512277]
+
+[node name="Input Controller" type="Node" parent="." unique_id=1449278890 node_paths=PackedStringArray("_root_node")]
+script = ExtResource("1_2vd01")
+_root_node = NodePath("..")
+
+[node name="Layout_Main_Menu" type="Control" parent="." unique_id=1422957130]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Checker background" type="TextureRect" parent="Layout_Main_Menu" unique_id=815478516]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_6h3bm")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -868.0001
+offset_top = -753.0
+offset_right = 631.9999
+offset_bottom = 747.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.101229094
+texture = ExtResource("2_5xhox")
+
+[node name="(old)_Red_strip" type="TextureRect" parent="Layout_Main_Menu" unique_id=246125111]
+visible = false
+texture_filter = 1
+texture_repeat = 3
+material = SubResource("ShaderMaterial_oarud")
+layout_mode = 0
+offset_left = -329.0
+offset_top = -1966.9999
+offset_right = -229.0
+offset_bottom = -1866.9999
+rotation = 0.7853982
+scale = Vector2(40, 40)
+texture = ExtResource("4_ihins")
+script = ExtResource("5_r1acs")
+
+[node name="Background sonic ball" type="AnimatedSprite2D" parent="Layout_Main_Menu" unique_id=302308767]
+material = SubResource("ShaderMaterial_gsqns")
+position = Vector2(-265, -86.69)
+scale = Vector2(0.35733032, 0.35733032)
+sprite_frames = SubResource("SpriteFrames_h5b1g")
+autoplay = "default"
+frame_progress = 0.7243258
+
+[node name="GREEN dotted line" type="Node2D" parent="Layout_Main_Menu" unique_id=331445697]
+
+[node name="Foreground sonic ball" type="AnimatedSprite2D" parent="Layout_Main_Menu" unique_id=1251959672]
+position = Vector2(366.99997, 264)
+scale = Vector2(0.7545116, 0.7545116)
+sprite_frames = SubResource("SpriteFrames_ab8qh")
+autoplay = "default"
+frame_progress = 0.40792865
+speed_scale = 0.6
+
+[node name="Black line (bottom)" type="ColorRect" parent="Layout_Main_Menu" unique_id=1661547839]
+layout_mode = 0
+offset_left = -668.0
+offset_top = 286.0
+offset_right = 683.0
+offset_bottom = 494.0
+color = Color(0, 0, 0, 1)
+
+[node name="Black line (top)" type="ColorRect" parent="Layout_Main_Menu" unique_id=1067761700]
+layout_mode = 0
+offset_left = -668.0
+offset_top = -509.0
+offset_right = 683.0
+offset_bottom = -301.0
+color = Color(0, 0, 0, 1)
+
+[node name="Black strip (background)" type="TextureRect" parent="Layout_Main_Menu" unique_id=1541038837]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_ab8qh")
+layout_mode = 0
+offset_left = -991.0
+offset_top = -438.0
+offset_right = 322.0
+offset_bottom = 1562.0
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("7_kok35")
+
+[node name="Red strip (foreground)" type="TextureRect" parent="Layout_Main_Menu" unique_id=396524470]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_ihins")
+layout_mode = 0
+offset_left = -997.0
+offset_top = -452.0
+offset_right = 315.0
+offset_bottom = 1548.0
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("6_m6cie")
+
+[node name="text - _Sonic Menu_" type="TextureRect" parent="Layout_Main_Menu" unique_id=758830981]
+layout_mode = 0
+offset_left = -527.0
+offset_top = -328.0
+offset_right = 1393.0
+offset_bottom = 752.0
+scale = Vector2(0.525, 0.525)
+texture = ExtResource("9_pn02c")
+
+[node name="old_START" type="TextureRect" parent="Layout_Main_Menu" unique_id=829801381]
+visible = false
+layout_mode = 0
+offset_left = -489.99997
+offset_top = -100.99999
+offset_right = 1377.0
+offset_bottom = 399.0
+scale = Vector2(0.143, 0.143)
+texture = ExtResource("10_wymvl")
+
+[node name="old_OPTIONS" type="TextureRect" parent="Layout_Main_Menu" unique_id=1369156348]
+visible = false
+layout_mode = 0
+offset_left = -527.0
+offset_top = 20.0
+offset_right = 1902.0
+offset_bottom = 520.0
+scale = Vector2(0.143, 0.143)
+texture = ExtResource("11_iai3u")
+
+[node name="old_EXIT" type="TextureRect" parent="Layout_Main_Menu" unique_id=639552749]
+visible = false
+layout_mode = 0
+offset_left = -469.99997
+offset_top = 144.0
+offset_right = 1104.0
+offset_bottom = 644.0
+scale = Vector2(0.143, 0.143)
+texture = ExtResource("12_hui6n")
+
+[node name="START" type="Node2D" parent="Layout_Main_Menu" unique_id=1155469580]
+
+[node name="(old) start - bottombar" type="TextureRect" parent="Layout_Main_Menu/START" unique_id=729422071]
+visible = false
+material = SubResource("ShaderMaterial_lkuuw")
+offset_left = -475.0
+offset_top = -40.77
+offset_right = 1294.0
+offset_bottom = 63.23
+scale = Vector2(0.133, 0.133)
+texture = ExtResource("13_1g1o3")
+
+[node name="(old) start - label" type="TextureRect" parent="Layout_Main_Menu/START" unique_id=2136219367]
+visible = false
+offset_left = -490.0
+offset_top = -101.0
+offset_right = 1529.0
+offset_bottom = 399.0
+scale = Vector2(0.133, 0.133)
+texture = ExtResource("14_qfkhu")
+
+[node name="start - bottombar" type="TextureRect" parent="Layout_Main_Menu/START" unique_id=1602760359]
+offset_left = -462.0
+offset_top = -96.0
+offset_right = -37.0
+offset_bottom = 51.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("24_83vw5")
+
+[node name="start - label" type="TextureRect" parent="Layout_Main_Menu/START" unique_id=1507279496]
+offset_left = -462.0
+offset_top = -96.0
+offset_right = -37.0
+offset_bottom = 51.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("25_er08v")
+
+[node name="OPTIONS" type="Node2D" parent="Layout_Main_Menu" unique_id=256664708]
+
+[node name="(old) options - bottombar" type="TextureRect" parent="Layout_Main_Menu/OPTIONS" unique_id=359358097]
+visible = false
+offset_left = -507.0
+offset_top = 80.615
+offset_right = 1764.0
+offset_bottom = 179.61522
+scale = Vector2(0.133, 0.133)
+texture = ExtResource("15_qfkhu")
+
+[node name="(old) options - label" type="TextureRect" parent="Layout_Main_Menu/OPTIONS" unique_id=816309302]
+visible = false
+offset_left = -527.0
+offset_top = 20.0
+offset_right = 2092.0
+offset_bottom = 520.0
+scale = Vector2(0.133, 0.133)
+texture = ExtResource("15_7fsyu")
+
+[node name="options - bottombar" type="TextureRect" parent="Layout_Main_Menu/OPTIONS" unique_id=1437744216]
+offset_left = -503.0
+offset_top = 34.0
+offset_right = 98.0
+offset_bottom = 181.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("28_afxjx")
+
+[node name="options - label" type="TextureRect" parent="Layout_Main_Menu/OPTIONS" unique_id=1115559550]
+offset_left = -503.0
+offset_top = 34.0
+offset_right = 98.0
+offset_bottom = 181.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("29_ac87t")
+
+[node name="EXIT" type="Node2D" parent="Layout_Main_Menu" unique_id=904315186]
+
+[node name="(old) exit - bottombar" type="TextureRect" parent="Layout_Main_Menu/EXIT" unique_id=756834016]
+visible = false
+offset_left = -455.0
+offset_top = 200.45
+offset_right = 980.0
+offset_bottom = 332.45013
+scale = Vector2(0.133, 0.133)
+texture = ExtResource("17_7fsyu")
+
+[node name="(old) exit - label" type="TextureRect" parent="Layout_Main_Menu/EXIT" unique_id=1545054453]
+visible = false
+offset_left = -470.0
+offset_top = 144.0
+offset_right = 1217.0037
+offset_bottom = 640.2406
+scale = Vector2(0.133, 0.133)
+texture = ExtResource("16_y7mpn")
+
+[node name="exit - bottombar" type="TextureRect" parent="Layout_Main_Menu/EXIT" unique_id=1248807274]
+offset_left = -443.0
+offset_top = 156.0
+offset_right = -98.0
+offset_bottom = 303.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("32_oxnh8")
+
+[node name="exit - label" type="TextureRect" parent="Layout_Main_Menu/EXIT" unique_id=153156164]
+offset_left = -443.0
+offset_top = 156.0
+offset_right = -98.0
+offset_bottom = 303.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("33_0kojl")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=519649836]

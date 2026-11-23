@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://i1ke6xn5p5h6"]
+
+[ext_resource type="Script" uid="uid://dntguslg8jekl" path="res://Scripts/node-controller-scrolling-background.gd" id="1_y2u82"]
+[ext_resource type="Texture2D" uid="uid://pwsec38hh7x" path="res://Resources/Textures/_texture_test_UI_background_scrolling.png.png" id="2_7vjpw"]
+[ext_resource type="Shader" uid="uid://bj0so3v6ck7r4" path="res://Resources/Shaders/_(old)_shader_scrolling_texture_effect.gdshader" id="2_l17pp"]
+[ext_resource type="Script" uid="uid://dt236m45tblls" path="res://Scripts/generic_RichTextLabel.gd" id="4_2g8eg"]
+[ext_resource type="Theme" uid="uid://b6chulw7uh0eq" path="res://Themes/Theme_Font_Level_Select.tres" id="5_idmfp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wti2x"]
+shader = ExtResource("2_l17pp")
+
+[node name="Node2D" type="Node2D" unique_id=972887652]
+
+[node name="Node" type="Node" parent="." unique_id=997468188]
+script = ExtResource("1_y2u82")
+
+[node name="Control" type="Control" parent="." unique_id=2082333871]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=2142472643]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5020.0
+offset_top = -5020.0
+offset_right = 4980.0
+offset_bottom = 4980.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=564253341]
+editor_description = "There's a shader on this node that's responsible for the infinite scroll effect! See this node's Inspector tab: CanvasItem > Material > Material (Type: ShaderMaterial)."
+texture_repeat = 2
+material = SubResource("ShaderMaterial_wti2x")
+custom_minimum_size = Vector2(2000, 2000)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1000.0
+offset_top = -1000.0
+offset_right = 960.0
+offset_bottom = 960.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("2_7vjpw")
+
+[node name="ColorRect2" type="ColorRect" parent="Control" unique_id=582005150]
+layout_mode = 0
+offset_left = -517.0
+offset_top = 236.0
+offset_right = -277.0
+offset_bottom = 415.0
+color = Color(0.15294118, 0.078431375, 0.2784314, 0.45882353)
+
+[node name="Go back (back)" type="RichTextLabel" parent="Control" unique_id=1469391042]
+layout_mode = 0
+offset_left = -460.0
+offset_top = 252.0
+offset_right = -420.0
+offset_bottom = 292.0
+text = "x - go back"
+script = ExtResource("4_2g8eg")
+_set_color_to_outline = true
+_outline_color = Color(0.011764706, 0.019607844, 0.06666667, 0.93333334)
+_label_theme = ExtResource("5_idmfp")
+
+[node name="Go back (front)" type="RichTextLabel" parent="Control" unique_id=1207131273]
+layout_mode = 0
+offset_left = -464.0
+offset_top = 250.0
+offset_right = -327.0
+offset_bottom = 290.0
+theme = ExtResource("5_idmfp")
+text = "x - go back"
+fit_content = true
+autowrap_mode = 0
+script = ExtResource("4_2g8eg")
+_label_theme = ExtResource("5_idmfp")
+
+[node name="Scene name (back)" type="RichTextLabel" parent="Control" unique_id=1084118745]
+layout_mode = 0
+offset_left = -280.0
+offset_top = -296.0
+offset_right = -240.0
+offset_bottom = -256.0
+theme_override_font_sizes/normal_font_size = 64
+text = "it's a secret to everyone."
+script = ExtResource("4_2g8eg")
+_set_color_to_outline = true
+_bbcode_shake_level = 1.0
+_bbcode_shake_connected = 1
+_bbcode_tornado_radius = -1.0
+_bbcode_tornado_frequency = -30.0
+_label_theme = ExtResource("5_idmfp")
+_should_ease_into_position = true
+_desired_position = Vector2(-274, -290)
+_should_set_starting_position = true
+_starting_position_to_set = Vector2(-268, -450)
+
+[node name="Scene name (front)" type="RichTextLabel" parent="Control" unique_id=1270191340]
+layout_mode = 0
+offset_left = -284.0
+offset_top = -308.0
+offset_right = 292.0
+offset_bottom = -250.0
+theme = ExtResource("5_idmfp")
+theme_override_font_sizes/normal_font_size = 64
+text = "it's a secret to everyone."
+fit_content = true
+autowrap_mode = 0
+script = ExtResource("4_2g8eg")
+_bbcode_shake_level = 1.0
+_bbcode_tornado_radius = -1.0
+_bbcode_tornado_frequency = -30.0
+_label_theme = ExtResource("5_idmfp")
+_should_ease_into_position = true
+_desired_position = Vector2(-280, -296)
+_should_set_starting_position = true
+_starting_position_to_set = Vector2(-280, -596)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=324442249]
