@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://df52a3mnkgp2l"]
+
+[ext_resource type="Texture2D" uid="uid://charbrxbeeysa" path="res://Resources/Textures/_old_texture_UI_background_scrolling.png" id="1_wfqga"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h5b1g"]
+albedo_texture = ExtResource("1_wfqga")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_ab8qh"]
+material = SubResource("StandardMaterial3D_h5b1g")
+
+[node name="Node3D" type="Node3D" unique_id=1394406040]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1654873560]
+transform = Transform3D(-0.4832531, -0.8080126, 0.33701897, -0.029006323, 0.3995191, 0.91626585, -0.8749999, 0.43301263, -0.21650638, 0, 0, 0)
+mesh = SubResource("QuadMesh_ab8qh")
