@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://i1ke6xn5p5h6"]
+[gd_scene format=3 uid="uid://bhji3q7t4poha"]
 
 [ext_resource type="Script" uid="uid://dntguslg8jekl" path="res://Scripts/node-controller-scrolling-background.gd" id="1_y2u82"]
 [ext_resource type="Texture2D" uid="uid://pwsec38hh7x" path="res://Resources/Textures/_texture_test_UI_background_scrolling.png.png" id="2_7vjpw"]

@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://vkji7bnqaonp"]
+[gd_scene format=3 uid="uid://bnyiwv6crxx44"]
 
 [ext_resource type="Script" uid="uid://cd85j1xe81coc" path="res://Scenes/node-controller-menu-mock-1.gd" id="1_2vd01"]
 [ext_resource type="Shader" uid="uid://b8nyohtjljwan" path="res://Scenes/_shader_scrolling_effect_for_mock_menu_background.gdshader" id="1_13e02"]

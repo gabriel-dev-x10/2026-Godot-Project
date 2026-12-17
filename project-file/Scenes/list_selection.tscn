@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bsx3rfg7ldb46"]
+[gd_scene format=3 uid="uid://d2pk4ed5ioooe"]
 
 [ext_resource type="Script" uid="uid://cd1ny21v2yf1d" path="res://Scripts/control-list-selection.gd" id="1_k0ckm"]
 [ext_resource type="Script" uid="uid://ch082j1p6mmj3" path="res://Scripts/control-list-selection-label.gd" id="2_b0vpd"]

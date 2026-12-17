@@ -21,7 +21,6 @@ I wanted to start practicing games development again, and wanted to actually sha
  - Fix remaining bugs with menu design.
  - Note newly learned subjects somewhere - likely to be centralized on my portfolio site so that people don't need to open my project file for these.
  - Start making actual gameplay and game design.
-
 ---
 
 ## Completed plans:
