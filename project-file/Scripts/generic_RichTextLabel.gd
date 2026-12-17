@@ -6,6 +6,7 @@ extends RichTextLabel
 
 ## --- DEBUGGING FLAGS ---
 # Flags to toggle to make debugging easier.
+@warning_ignore("unused_private_class_variable")
 @export var _flag_developer_printing : bool = false
 # --- END OF DEBUGGING STUFF ---
 
@@ -56,6 +57,8 @@ var _label_font_size : float = 5699.0 # This setting doesn't work. You'll need t
 	0.0
 )
 # --- END OF POSITION EASING STUFF ---
+
+
 
 
 

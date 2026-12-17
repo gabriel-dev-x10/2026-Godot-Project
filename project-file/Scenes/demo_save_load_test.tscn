@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://c82exku6sht6x"]
+
+[ext_resource type="Shader" uid="uid://b8nyohtjljwan" path="res://Resources/Shaders/_shader_scrolling_effect_for_mock_menu_background.gdshader" id="1_4apxf"]
+[ext_resource type="Script" uid="uid://bhllgoum2pf0j" path="res://Scripts/test_music_settings_save_load_master_controller.gd" id="1_22kom"]
+[ext_resource type="AudioStream" uid="uid://cphbsnnsbdnf4" path="res://Resources/Music/Sonic_Menu_Version_Final.mp3" id="1_lx3m0"]
+[ext_resource type="Script" uid="uid://bg076dcwsrqdq" path="res://Scripts/test_save_load_savedata_manager.gd" id="2_0eked"]
+[ext_resource type="Texture2D" uid="uid://gcr1f8qt2rpb" path="res://Resources/Textures/_texture_menu_mock_1_background_scrolling.png" id="2_dtcyv"]
+[ext_resource type="AudioStream" uid="uid://6x5ey1mdtu6s" path="res://Resources/Music/Sonic_Menu_Main.mp3" id="2_goi6b"]
+[ext_resource type="AudioStream" uid="uid://sddil8hxxx0" path="res://Resources/Music/Sonic_Menu_Saves.mp3" id="3_61xqg"]
+[ext_resource type="Script" uid="uid://dt236m45tblls" path="res://Scripts/generic_RichTextLabel.gd" id="4_ngutt"]
+[ext_resource type="AudioStream" uid="uid://cimmm3dk5foun" path="res://Resources/Music/Sonic_Menu_Options.mp3" id="4_ojb8o"]
+[ext_resource type="Script" uid="uid://dpeh8csndlb7s" path="res://Scripts/test_save_load_volume_slider.gd" id="5_psj6a"]
+[ext_resource type="Theme" uid="uid://b6chulw7uh0eq" path="res://Themes/Theme_Font_Level_Select.tres" id="5_tqev0"]
+[ext_resource type="Script" uid="uid://ci25aldusglhi" path="res://Scripts/generic_Node2D_label_animation_handler.gd" id="11_0eked"]
+[ext_resource type="Texture2D" uid="uid://yw1h1lpkpr3d" path="res://Resources/Textures/Save-WHITE.png" id="12_3lfkx"]
+[ext_resource type="Texture2D" uid="uid://cohekorojonr7" path="res://Resources/Textures/Save-LABEL.png" id="13_o8dfu"]
+[ext_resource type="Texture2D" uid="uid://ox08i8rcom4p" path="res://Resources/Textures/Load-WHITE.png" id="14_awj7n"]
+[ext_resource type="Texture2D" uid="uid://dll5cedbqedb5" path="res://Resources/Textures/Load-LABEL.png" id="15_q8f3q"]
+[ext_resource type="Texture2D" uid="uid://ronabaxd74j8" path="res://Resources/Textures/Exit-White.png" id="16_wmks2"]
+[ext_resource type="Texture2D" uid="uid://bwsk717wcia6h" path="res://Resources/Textures/Reset-WHITE.png" id="17_o8dfu"]
+[ext_resource type="Texture2D" uid="uid://chy256s50mxsb" path="res://Resources/Textures/Exit-LABEL.png" id="17_rwtox"]
+[ext_resource type="Texture2D" uid="uid://cayku6i4e2r1k" path="res://Resources/Textures/Reset-LABEL.png" id="18_awj7n"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1fi1k"]
+shader = ExtResource("1_4apxf")
+
+[sub_resource type="Theme" id="Theme_be2b2"]
+
+[node name="Node2D" type="Node2D" unique_id=73969196]
+
+[node name="Input Controller" type="Node" parent="." unique_id=11244148 node_paths=PackedStringArray("_saves_manager_node")]
+script = ExtResource("1_22kom")
+_saves_manager_node = NodePath("../Local_Save_Manager")
+
+[node name="Local_Save_Manager" type="Node" parent="." unique_id=359462207]
+script = ExtResource("2_0eked")
+
+[node name="Full track test" type="AudioStreamPlayer" parent="." unique_id=2013835137]
+stream = ExtResource("1_lx3m0")
+volume_db = -1.0
+pitch_scale = 0.72
+autoplay = true
+bus = &"Test Music"
+parameters/looping = true
+
+[node name="Main menu" type="AudioStreamPlayer" parent="." unique_id=680031552]
+stream = ExtResource("2_goi6b")
+
+[node name="Saves menu" type="AudioStreamPlayer" parent="." unique_id=1271219503]
+stream = ExtResource("3_61xqg")
+
+[node name="Options menu" type="AudioStreamPlayer" parent="." unique_id=449058792]
+stream = ExtResource("4_ojb8o")
+
+[node name="Layout" type="Control" parent="." unique_id=1446525917]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Scrolling-Background" type="TextureRect" parent="Layout" unique_id=1949213503]
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_1fi1k")
+custom_minimum_size = Vector2(1500, 1500)
+layout_mode = 0
+offset_left = -758.0
+offset_top = -739.0
+offset_right = 742.0
+offset_bottom = 761.0
+rotation = -0.101229094
+texture = ExtResource("2_dtcyv")
+
+[node name="ColorRect" type="ColorRect" parent="Layout" unique_id=166821626]
+layout_mode = 0
+offset_left = -456.0
+offset_top = -281.0
+offset_right = 452.0
+offset_bottom = 259.0
+color = Color(0, 0, 0, 0.39215687)
+
+[node name="Test_Label" type="RichTextLabel" parent="Layout" unique_id=1107359717]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 138.0
+offset_right = 170.0
+offset_bottom = 178.0
+text = "test message"
+fit_content = true
+autowrap_mode = 0
+script = ExtResource("4_ngutt")
+_label_theme = ExtResource("5_tqev0")
+
+[node name="Dummy_Control_Grabber" type="HSlider" parent="Layout" unique_id=2106305157]
+layout_mode = 0
+offset_left = -2094.0
+offset_top = -674.0
+offset_right = -1805.0
+offset_bottom = -369.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Layout" unique_id=963683991]
+layout_mode = 0
+offset_left = -300.0
+offset_top = -150.0
+offset_right = -39.0
+offset_bottom = -80.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Layout/VBoxContainer" unique_id=281919343]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 36
+text = "Master volume"
+fit_content = true
+autowrap_mode = 0
+script = ExtResource("4_ngutt")
+_label_theme = ExtResource("5_tqev0")
+
+[node name="_volume_slider_master" type="HSlider" parent="Layout/VBoxContainer" unique_id=75514860]
+layout_mode = 2
+theme = SubResource("Theme_be2b2")
+max_value = 1.0
+step = 0.001
+script = ExtResource("5_psj6a")
+_target_bus_name = "Test Music"
+
+[node name="SAVE" type="Node2D" parent="Layout" unique_id=1608323234]
+position = Vector2(-407, 0)
+script = ExtResource("11_0eked")
+
+[node name="save - bottombar" type="TextureRect" parent="Layout/SAVE" unique_id=607086787]
+offset_right = 422.0
+offset_bottom = 145.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("12_3lfkx")
+
+[node name="save - label" type="TextureRect" parent="Layout/SAVE" unique_id=328414559]
+offset_right = 422.0
+offset_bottom = 145.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("13_o8dfu")
+
+[node name="LOAD" type="Node2D" parent="Layout" unique_id=309433952]
+position = Vector2(-168, 0)
+script = ExtResource("11_0eked")
+
+[node name="load - bottombar" type="TextureRect" parent="Layout/LOAD" unique_id=536158952]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_awj7n")
+
+[node name="load - label" type="TextureRect" parent="Layout/LOAD" unique_id=923846679]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("15_q8f3q")
+
+[node name="RESET" type="Node2D" parent="Layout" unique_id=727232577]
+position = Vector2(72, 0)
+script = ExtResource("11_0eked")
+
+[node name="reset - bottombar" type="TextureRect" parent="Layout/RESET" unique_id=720582961]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("17_o8dfu")
+
+[node name="reset - label" type="TextureRect" parent="Layout/RESET" unique_id=350493643]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("18_awj7n")
+
+[node name="EXIT" type="Node2D" parent="Layout" unique_id=1950816053]
+position = Vector2(-407, 100)
+script = ExtResource("11_0eked")
+
+[node name="exit - bottombar" type="TextureRect" parent="Layout/EXIT" unique_id=368107829]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_wmks2")
+
+[node name="exit - label" type="TextureRect" parent="Layout/EXIT" unique_id=1448134962]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("17_rwtox")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1890864218]
