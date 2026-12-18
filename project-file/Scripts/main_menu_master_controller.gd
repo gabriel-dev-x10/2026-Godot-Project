@@ -29,6 +29,7 @@ extends Node
 
 # The todo and warning notes at the very top don't register properly in NeoVim if below variable
 #   is wrapped in a #region section.
+@warning_ignore("unused_private_class_variable")
 var _dummy_variable_that_was_never_designed_to_do_anything
 
 #region - Sound Effects
@@ -41,7 +42,7 @@ var _dummy_variable_that_was_never_designed_to_do_anything
 ## Used to understand if script should initialize in _ready. Seems like an outdated idea.
 var _previous_menu_screen: String = "none"
 ## This is just meant to have a place to quit to when trying to leave; Sends user out of scope.
-@export var _surmenu_path: String = "res://Scenes/_demo_level_select.tscn"
+@export var _surmenu_path: String = "res://Scenes/prototype_list_select.tscn"
 ## Used alongside _cursor_pos to decide what to do when on a specific screen.
 var _current_menu: String = "none"
 ## Used to internally keep track of which UI element the user is on; Used throughout this script.
@@ -350,7 +351,8 @@ func _press_the_button_at_current_selection(_cursor_pos_at_time_of_selection : i
 					pass
 				2:
 					# Exit
-					get_tree().quit(0)
+					#get_tree().quit(0)
+					_press_cancel_for_current_screen(_current_menu)
 					pass
 				_:
 					printerr("[node-controller-menu-mock-1.gd]

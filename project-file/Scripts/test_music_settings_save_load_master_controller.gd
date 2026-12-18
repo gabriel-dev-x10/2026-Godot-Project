@@ -3,7 +3,7 @@ extends Node
 # After I'm done, I should make a 'documentation' file so that other developers can understand how
 # everything works in less time.
 
-@export var _surmenu_path : String = "res://Scenes/_demo_level_select.tscn"
+@export var _surmenu_path : String = "res://Scenes/prototype_list_select.tscn"
 var _cursor_pos : int
 var _remembered_buttons_cursor_pos : int
 #region Test menu referenced nodes

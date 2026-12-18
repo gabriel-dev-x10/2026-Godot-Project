@@ -1,4 +1,5 @@
 extends HSlider
+# I need to work on how the sliders in options menu work before I'm comfortable allowing adjustments
 # Copy/Pasted from the demo script.
 
 @export var _target_bus_name : String
@@ -22,15 +23,15 @@ func _ready() -> void:
 	value_changed.connect(_on_value_changed)
 	
 	value = db_to_linear(AudioServer.get_bus_volume_db(_target_bus_index))
-	#print(value)
+	print(value)
 	current_value = value
 	pass
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("left") && _is_this_node_active:
+	if Input.is_action_just_pressed("left") && false: #_is_this_node_active:
 		_is_user_currently_holding_left = true
 		current_value -= abs(_step_amount)
-	if Input.is_action_pressed("left") && _is_this_node_active:
+	if Input.is_action_pressed("left") && false: #_is_this_node_active:
 		if _is_user_currently_holding_left && !_is_user_currently_holding_right:
 			if _how_long_has_user_held_down_left_or_right > _wait_time_before_repeating_input:
 				_repeating_input_interval_timer += _delta
@@ -43,10 +44,10 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_released("left"):
 		_is_user_currently_holding_left = false
 		_how_long_has_user_held_down_left_or_right = 0.0
-	if Input.is_action_just_pressed("right") && _is_this_node_active:
+	if Input.is_action_just_pressed("right") && false: #_is_this_node_active:
 		_is_user_currently_holding_right = true
 		current_value += abs(_step_amount)
-	if Input.is_action_pressed("right") && _is_this_node_active:
+	if Input.is_action_pressed("right") && false: #_is_this_node_active:
 		if _is_user_currently_holding_right && !_is_user_currently_holding_left:
 			if _how_long_has_user_held_down_left_or_right > _wait_time_before_repeating_input:
 				_repeating_input_interval_timer += _delta
@@ -62,9 +63,9 @@ func _process(_delta: float) -> void:
 	pass
 
 func _on_value_changed(_input_index : float) -> void:
-	AudioServer.set_bus_volume_db(
-		_target_bus_index,
-		linear_to_db(_input_index)
-	)
+	#AudioServer.set_bus_volume_db(
+	#	_target_bus_index,
+	#	linear_to_db(_input_index)
+	#)
 	print(value)
 	pass
