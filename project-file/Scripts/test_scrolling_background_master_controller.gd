@@ -6,7 +6,7 @@ extends Node
 # It would be a nice easter egg if I could have background texture's UV movement follow the
 # direction that my gamepad controller's left joystick is pointed at.
 
-@export var _surmenu_path : String = "res://Scenes/_demo_level_select.tscn"
+@export var _surmenu_path : String = "res://Scenes/prototype_list_select.tscn"
 
 
 

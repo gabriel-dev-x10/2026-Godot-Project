@@ -75,7 +75,7 @@ fit_content = true
 autowrap_mode = 0
 autowrap_trim_flags = 0
 script = ExtResource("2_mymcm")
-target_load_path = "res://Scripts/test_scrolling_background_master_controller.gd"
+target_load_path = "res://Scenes/demo_scrolling_background.tscn"
 
 [node name="saves_test" type="RichTextLabel" parent="Control - List Select/VBoxContainer" unique_id=1350940105]
 clip_contents = false

@@ -1,19 +1,19 @@
 [gd_scene format=3 uid="uid://vkji7bnqaonp"]
 
 [ext_resource type="Script" uid="uid://cd85j1xe81coc" path="res://Scripts/main_menu_master_controller.gd" id="1_2vd01"]
-[ext_resource type="Shader" uid="uid://b8nyohtjljwan" path="res://Resources/Shaders/_shader_scrolling_effect_for_mock_menu_background.gdshader" id="1_13e02"]
+[ext_resource type="Shader" uid="uid://b8nyohtjljwan" path="res://Scenes/_shader_scrolling_effect_for_mock_menu_background.gdshader" id="1_13e02"]
 [ext_resource type="Script" uid="uid://vywfa4eq7lbd" path="res://Scripts/main_menu_savedata_manager.gd" id="1_al71u"]
 [ext_resource type="Texture2D" uid="uid://gcr1f8qt2rpb" path="res://Resources/Textures/_texture_menu_mock_1_background_scrolling.png" id="2_5xhox"]
 [ext_resource type="Script" uid="uid://b7of5ydptfusg" path="res://Scripts/main_menu_dynamic_audio_manager.gd" id="2_fmswc"]
 [ext_resource type="AudioStream" uid="uid://6x5ey1mdtu6s" path="res://Resources/Music/Sonic_Menu_Main.mp3" id="2_r026x"]
-[ext_resource type="Shader" uid="uid://2odqcthru5cr" path="res://Resources/Shaders/_(old)_shader_menu_mock_1_scrolling_UI_red_stripe.gdshader" id="3_6h3bm"]
+[ext_resource type="Shader" uid="uid://2odqcthru5cr" path="res://Scenes/_(old)_shader_menu_mock_1_scrolling_UI_red_stripe.gdshader" id="3_6h3bm"]
 [ext_resource type="AudioStream" uid="uid://cimmm3dk5foun" path="res://Resources/Music/Sonic_Menu_Options.mp3" id="3_y55s8"]
 [ext_resource type="AudioStream" uid="uid://sddil8hxxx0" path="res://Resources/Music/Sonic_Menu_Saves.mp3" id="4_faw8m"]
 [ext_resource type="Texture2D" uid="uid://dixlpetfouwnj" path="res://Resources/Textures/(old)_Red_Stripe.png" id="4_ihins"]
 [ext_resource type="AudioStream" uid="uid://cphbsnnsbdnf4" path="res://Resources/Music/Sonic_Menu_Version_Final.mp3" id="5_foe16"]
 [ext_resource type="Script" uid="uid://beo7efiwc8lqi" path="res://Scripts/Unwanted/move_red_stripe.gd" id="5_r1acs"]
-[ext_resource type="Shader" uid="uid://fxutnq8repih" path="res://Resources/Shaders/_demo_menu_mock1_background_tinting.gdshader" id="6_alsvg"]
-[ext_resource type="Shader" uid="uid://b8adp01olgx3x" path="res://Resources/Shaders/_shader_menu_mock_1_scrolling_UI_red_stripe.gdshader" id="6_kok35"]
+[ext_resource type="Shader" uid="uid://fxutnq8repih" path="res://Scenes/_demo_menu_mock1_background_tinting.gdshader" id="6_alsvg"]
+[ext_resource type="Shader" uid="uid://b8adp01olgx3x" path="res://Scenes/_shader_menu_mock_1_scrolling_UI_red_stripe.gdshader" id="6_kok35"]
 [ext_resource type="Texture2D" uid="uid://b026u3vh3rjmc" path="res://Resources/Textures/_Red_stripe.png" id="6_m6cie"]
 [ext_resource type="Texture2D" uid="uid://cw2ovux07r1tm" path="res://Resources/Textures/_Black_stripe.png" id="7_kok35"]
 [ext_resource type="AudioStream" uid="uid://dsn3ejcshy7tp" path="res://Resources/Sound_Effects/nope_4.mp3" id="7_pavwk"]
@@ -22,7 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://bt31dt43wuqau" path="res://Resources/Textures/_texture_label_menu_mock_1_main_OPTIONS.png" id="11_iai3u"]
 [ext_resource type="Texture2D" uid="uid://brpnu35sfjjje" path="res://Resources/Textures/_texture_label_menu_mock_1_main_EXIT.png" id="12_hui6n"]
 [ext_resource type="Texture2D" uid="uid://jp4v4tqosao" path="res://Resources/Textures/_texture_mock_menu_1_start_bottombar.png" id="13_1g1o3"]
-[ext_resource type="Shader" uid="uid://bsicvvkvqxulc" path="res://Resources/Shaders/_shader_menu_mock_1_bottombar.gdshader" id="13_y7mpn"]
+[ext_resource type="Shader" uid="uid://bsicvvkvqxulc" path="res://Scenes/_shader_menu_mock_1_bottombar.gdshader" id="13_y7mpn"]
 [ext_resource type="Texture2D" uid="uid://d0mggnpgxahrr" path="res://Resources/Textures/_texture_mock_menu_1_start_label.png" id="14_qfkhu"]
 [ext_resource type="Texture2D" uid="uid://b55fles658bk5" path="res://Resources/Textures/_texture_mock_menu_1_options_label.png" id="15_7fsyu"]
 [ext_resource type="Texture2D" uid="uid://cx4iavpg0ocaw" path="res://Resources/Textures/_texture_mock_menu_1_options_bottombar.png" id="15_qfkhu"]
@@ -821,12 +821,12 @@ offset_bottom = 40.0
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Layout_Options_Menu" unique_id=1342967999]
 layout_mode = 0
-offset_left = -443.0
+offset_left = -134.0
 offset_top = -244.0
-offset_right = 444.0
+offset_right = 133.0
 offset_bottom = -194.0
 theme = ExtResource("36_oxnh8")
-text = "Warning: These aren't configured properly! Lower volume before use!"
+text = "Under construction..."
 fit_content = true
 autowrap_mode = 0
 script = ExtResource("37_0kojl")
