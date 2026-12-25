@@ -32,41 +32,11 @@ extends Node2D
 
 ## CHANGELOG:
 ##   1)
-##       Fixed main_menu_master_controller.gd attempting to move back to the older list select
-##       scene, which coincidentally works because it chose to appear in my project file just
-##       before I pushed to GitHub. I'll clean the other files again later, they're dependencies.
-##
-##       On that note, I think I'll start exporting node references so that Godot remaps name
-##       changes and scene changes without requiring manual tweaking every time I change something.
-##
-##   2)
-##       Disabled audio sliders functionality in the options menu of main_menu.tscn until I'm ready
-##       to work on them properly. They're too annoying to leave active.
-##
-##   3)
-##       I tested the new changes on a friend's device by showing them how to use git, and in doing 
-##       so, I've somehow:
-##        - Crashed the game upon entering the main menu scene, I'm guessing due to the saves
-##          manager not knowing how to handle making a new save file for the first time, somehow
-##          leading to main_menu_master_controller.gd thinking that none of the nodepath references
-##          were valid.
-##        - Created duplicate, old scene files in the "Scenes" directory before pushing to GitHub
-##        - Created duplicate shader scripts in the "Scenes" directory before pushing to GitHub
-##        - Created duplicate GDS scripts in the "Scenes" directory before pushing to GitHub
-##        - Left in a serious bug with the music slider in "main_menu.tscn" that resulted in the
-##          end-user being able to change the audio volume despite (I'd assume) not having Godot's
-##          UI focus system active. I'll have to go back and verify this.
-##        - Noted _list_selection.tscn, _demo_level_select.tjcn, and _prototype_list_select.tscn 
-##          being present in the project file's filesystem, which all seem to be different 
-##          variations of the same scene that are, respectively, all effectively undocumented 
-##          snapshots of the same scene throughout different points of this project developed since
-##          August 2026 to December 2026, in chronological order. How did this happen, you may ask?
-##          I honestly couldn't tell you. Maybe git wanted to keep "deleted" files inside the main
-##          branch that were removed while I was working on newstate, which stayed on the GitHub
-##          branches without me noticing until I cleaned up?
-##   
-##       How is most of this even possible? Did I roll a natural 1 while attempting to push to
-##       GitHub or something?
+##       Changed even more file's names as a part of general cleanup, and fixed what I'm pretty
+##       sure were git management mistakes since I'm still learning basic use.
+##       
+##       On the bright side, I'm now experienced enough to know I have bad notes on basic git use.
+##       I'll get to improving that soon.
 
 ##NOTE: A list of stuff for me to study:
 ##   - Using ResourceLoader.exists("path") to account for resource remapping. I've already made up

@@ -3,10 +3,13 @@ shader_type canvas_item;
 
 // It's what's responsible for making the scene in _demo_scrolling_background.tscm work.
 // I'm not used to shader work, but I'd advise against messing with this script unless you know what
-//   you're doing. Notes are included just like everywhere else.
+//   you're doing, since I'm pretty sure changes are saved almost immediately after typing.
+// Notes are included just like everywhere else.
 
-// If you want to do this yourself, see TextureRect's properties:
-//   CanvasItem > Texture > Repeat: Enabled.
+// If you want to do this on your own, see TextureRect's properties:
+//   ``` Inspector panel, with item selected (I'm pretty sure default placement is rightside)
+//   CanvasItem > Texture > Repeat: Enabled
+//   ```
 // Since we're moving the texture infinitely (since position * 'elapsed time' is infinite), enabling
 //   repeat in the inspector will have texture always repeat, and thus always scrolling.
 

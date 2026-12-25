@@ -1,5 +1,4 @@
 shader_type canvas_item;
-// I trimmed this down a little from the older shader file seen in _demo_scrolling_background.tscn
 
 
 // If you want to do this yourself, see TextureRect's properties:

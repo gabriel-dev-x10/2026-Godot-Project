@@ -1,10 +1,10 @@
 shader_type canvas_item;
-
-uniform float uv_scale = 1.0;
+// Moves the texture that this shader is attached to upwards.
 
 void vertex() {
-	// Called for every vertex the material is visible on.
-	UV.x *= 1.0;
+	// Moves the texture upwards.
+	UV.x -= TIME * 0.0 * 0.0825;
+	UV.y += TIME * 1.0 * 0.0825;
 }
 
 void fragment() {
