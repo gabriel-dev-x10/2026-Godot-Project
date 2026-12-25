@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c82exku6sht6x"]
 
-[ext_resource type="Shader" uid="uid://b8nyohtjljwan" path="res://Resources/Shaders/_shader_scrolling_effect_for_mock_menu_background.gdshader" id="1_4apxf"]
+[ext_resource type="Shader" uid="uid://b8nyohtjljwan" path="res://Resources/Shaders/shader_menu_scrolling_background_texture.gdshader" id="1_4apxf"]
 [ext_resource type="Script" uid="uid://bhllgoum2pf0j" path="res://Scripts/test_music_settings_save_load_master_controller.gd" id="1_22kom"]
 [ext_resource type="AudioStream" uid="uid://cphbsnnsbdnf4" path="res://Resources/Music/Sonic_Menu_Version_Final.mp3" id="1_lx3m0"]
 [ext_resource type="Script" uid="uid://bg076dcwsrqdq" path="res://Scripts/test_save_load_savedata_manager.gd" id="2_0eked"]

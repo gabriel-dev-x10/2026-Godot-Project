@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dntguslg8jekl" path="res://Scripts/test_scrolling_background_master_controller.gd" id="1_y2u82"]
 [ext_resource type="Texture2D" uid="uid://pwsec38hh7x" path="res://Resources/Textures/_texture_test_UI_background_scrolling.png.png" id="2_7vjpw"]
-[ext_resource type="Shader" uid="uid://bj0so3v6ck7r4" path="res://Resources/Shaders/_(old)_shader_scrolling_texture_effect.gdshader" id="2_l17pp"]
+[ext_resource type="Shader" uid="uid://bj0so3v6ck7r4" path="res://Resources/Shaders/shader_demo_scrolling_background.gdshader" id="2_l17pp"]
 [ext_resource type="Script" uid="uid://dt236m45tblls" path="res://Scripts/generic_RichTextLabel.gd" id="4_2g8eg"]
 [ext_resource type="Theme" uid="uid://b6chulw7uh0eq" path="res://Themes/Theme_Font_Level_Select.tres" id="5_idmfp"]
 
