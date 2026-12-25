@@ -6,6 +6,12 @@ extends Node2D
 ## in the only node that main.tscn has, named Node2D. All scripts in scenetrees
 ## are loaded and executed automatically.
 
+## ----------------------------------------------------------------------------
+##
+##              PRESS F5 TO RUN THIS PROJECT IN A NEW WINDOW!
+##
+## ----------------------------------------------------------------------------
+
 ## NOTE:
 ##   - For anyone viewing this in-editor: I like to type code up to the style
 ##       guide's limit advisory (where the 2nd white line is), at 100
