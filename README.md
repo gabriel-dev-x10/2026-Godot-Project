@@ -7,24 +7,21 @@ Also see my [super cool portfolio site](https://gabriel-dev.neocities.org/)!
 **YOU NEED TO SUPPLY YOUR OWN GODOTENGINE SOFTWARE TO VIEW THIS IN-PROJECT!** Get the relevant version [from the proper Godot page](https://godotengine.org/download/archive/4.7.1-stable/). Always check links before clicking!
 
 ## What this project's deal is:
-I wanted to start practicing games development again, and wanted to actually share what I'm doing this time - by jumping straight into using Git via the terminal! I'm redoing all work from scratch, but I'm going ot see how much I can finalize by the end of the year.
+I wanted to start practicing games development again, and wanted to actually share what I'm doing this time - by jumping straight into using Git via the terminal!
+
+Final note: I'm a little disappointed with the quantity of completed work in this from the last five or six months, but the quality of code and overall structure that's been developed since I've started is pretty good. Overall, I think I'd give this project's progress as-is a 7/10 rating - Good, but ideally could and should be better moving forwards.
+
+Doing this solo from scratch is somewhat impressive, but there's not much to explore yet for the end user. The new navigation sound effects really go a long way, thoigh.
 
 ---
 ## Changelog:
- - Cleaned **EVERYTHING** to do with script contents, script names, and scene names. Everything here is much easier to manage.
- - Started treating main.gd as a smaller changelog and introductory page so that programmers can navigate and study this project more intuitively.
- - Learned what comment tags are.
- - Built a functional and expandable save system from scratch.
- - Created menu music; Three new variant tracks for the main menu, save select, and options screens in the "main_menu.tscn" scene.
- - Built a dynamic audio manager to handle the new music I made in order to make transitions easier.
- - Fixed a few of navigation bugs while somehow introducing a ton of duplicate files in the "Scenes" folder.
- - Disabled the option menu's audio sliders until I'm ready to finish them in order to avoid hurting anyone's ears or speakers.
+ - Added a main menu navigation sound effect, and applied this to the list selection prototype from around when this project was started.
+ - Finished options menu visuals, UX; Options can now remember saved audio settings and reset to defaults without a restart.
+ - Cleaned up minor options menu bugs.
 
 ---
 ## Current plans:
- - Fix remaining bugs with menu design.
- - Note newly learned subjects somewhere - likely to be centralized on my portfolio site so that people don't need to open my project file for these. These will be in their own "Resources" webpage.
- - Start making actual gameplay and game design.
+ - Start making actual gameplay and game design, starting with a basic kinematic character controller.
 
 ---
 ## Completed plans:
@@ -43,5 +40,5 @@ I'm starting super simple and will try to actually refine everything here. Here'
 ---
 ## Happy gaming!
 
-Last modified: Fri Dec 18 10:33:41 AM EST 2026; UNIX timestamp: 1797608021
+Last modified: Sat Dec 26 06:47:48 PM EST 2026; UNIX 1798328868
 printf "Last modified: $(date); UNIX timestamp: $(date +%s)" | wl-copy

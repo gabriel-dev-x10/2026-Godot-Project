@@ -18,6 +18,10 @@ var _is_this_node_active : bool = false # This sets by whatever controller/manag
 
 func _ready() -> void:
 	_target_bus_index = AudioServer.get_bus_index(_target_bus_name)
+	# This relies on Godot signal "value_changed".
+	# Calls this script's _on_value_changed() when this event-like thing is triggered;
+	# This being the currently focused slider node. Look up UI element focusing if this doesn't make
+	# sense to you.
 	value_changed.connect(_on_value_changed)
 	
 	value = db_to_linear(AudioServer.get_bus_volume_db(_target_bus_index))

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cd1ny21v2yf1d" path="res://Scripts/prototype_list_select_master_controller.gd" id="1_o3kka"]
 [ext_resource type="Script" uid="uid://ch082j1p6mmj3" path="res://Scripts/prototype_list_select_label_manager.gd" id="2_mymcm"]
 [ext_resource type="Theme" uid="uid://b6chulw7uh0eq" path="res://Themes/Theme_Font_Level_Select.tres" id="3_67msl"]
+[ext_resource type="AudioStream" uid="uid://4ko6a68i1wvo" path="res://Resources/Sound_Effects/navigate.mp3" id="4_gtrvw"]
 
 [node name="Node2D" type="Node2D" unique_id=1308900902]
 
@@ -35,7 +36,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.52156866)
 
-[node name="Control - List Select" type="Control" parent="." unique_id=2019501710 node_paths=PackedStringArray("_Shadow_VBoxContainer", "_VBoxContainer")]
+[node name="Control - List Select" type="Control" parent="." unique_id=2019501710 node_paths=PackedStringArray("_navigation_sound", "_Shadow_VBoxContainer", "_VBoxContainer")]
 layout_mode = 3
 anchors_preset = 0
 offset_left = -300.0
@@ -43,6 +44,7 @@ offset_top = -60.0
 offset_right = -260.0
 offset_bottom = -20.0
 script = ExtResource("1_o3kka")
+_navigation_sound = NodePath("../SFX_Navigation")
 _label_script = ExtResource("2_mymcm")
 _label_theme = ExtResource("3_67msl")
 _Shadow_VBoxContainer = NodePath("Shadow_VBox")
@@ -108,3 +110,8 @@ offset_left = -357.0
 offset_top = -65.0
 offset_right = -317.0
 offset_bottom = -25.0
+
+[node name="SFX_Navigation" type="AudioStreamPlayer" parent="." unique_id=366316454]
+stream = ExtResource("4_gtrvw")
+volume_db = -8.0
+bus = &"Sound Effects"

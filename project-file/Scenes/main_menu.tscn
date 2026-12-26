@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://b026u3vh3rjmc" path="res://Resources/Textures/_Red_stripe.png" id="6_m6cie"]
 [ext_resource type="Texture2D" uid="uid://cw2ovux07r1tm" path="res://Resources/Textures/_Black_stripe.png" id="7_kok35"]
 [ext_resource type="AudioStream" uid="uid://dsn3ejcshy7tp" path="res://Resources/Sound_Effects/nope_4.mp3" id="7_pavwk"]
+[ext_resource type="AudioStream" uid="uid://4ko6a68i1wvo" path="res://Resources/Sound_Effects/navigate.mp3" id="8_3533h"]
 [ext_resource type="Texture2D" uid="uid://b7j8m8cbnc2vk" path="res://Resources/Textures/_texture_text_sonic_menu.png" id="9_pn02c"]
 [ext_resource type="Texture2D" uid="uid://cyr60212j1dwe" path="res://Resources/Textures/_texture_label_menu_mock_1_main_START.png" id="10_wymvl"]
 [ext_resource type="Texture2D" uid="uid://bt31dt43wuqau" path="res://Resources/Textures/_texture_label_menu_mock_1_main_OPTIONS.png" id="11_iai3u"]
@@ -137,19 +138,27 @@ volume_db = -9.903
 max_polyphony = 12
 bus = &"Sound Effects"
 
-[node name="Input Controller" type="Node" parent="." unique_id=1449278890 node_paths=PackedStringArray("sound_effect_bad_option", "_root_node")]
+[node name="Navigate" type="AudioStreamPlayer" parent="Sound_Effects" unique_id=482748300]
+stream = ExtResource("8_3533h")
+volume_db = -8.0
+bus = &"Sound Effects"
+
+[node name="Input Controller" type="Node" parent="." unique_id=1449278890 node_paths=PackedStringArray("sound_effect_bad_option", "sound_effect_navigate", "_root_node", "dummy_ui_slider")]
 script = ExtResource("1_2vd01")
 sound_effect_bad_option = NodePath("../Sound_Effects/Nope")
+sound_effect_navigate = NodePath("../Sound_Effects/Navigate")
 _root_node = NodePath("..")
+dummy_ui_slider = NodePath("../Generic_Scene_Nodes/Dummy_Slider")
 
 [node name="Generic_Scene_Nodes" type="Control" parent="." unique_id=2059711348]
 layout_mode = 3
 anchors_preset = 0
 
-[node name="Dummy_Slider" type="Control" parent="Generic_Scene_Nodes" unique_id=65898661]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="Dummy_Slider" type="HSlider" parent="Generic_Scene_Nodes" unique_id=1302697110]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 16.0
 
 [node name="Layout_Main_Menu" type="Control" parent="." unique_id=1422957130]
 layout_mode = 3
@@ -275,7 +284,6 @@ texture = ExtResource("12_hui6n")
 [node name="START" type="Node2D" parent="Layout_Main_Menu" unique_id=1155469580]
 script = ExtResource("21_er08v")
 _flag_developer_printing = true
-_label_child_image_to_be_animated = 3
 
 [node name="start - bottombar" type="TextureRect" parent="Layout_Main_Menu/START" unique_id=1602760359]
 offset_left = -462.0
@@ -295,7 +303,6 @@ texture = ExtResource("25_er08v")
 
 [node name="OPTIONS" type="Node2D" parent="Layout_Main_Menu" unique_id=256664708]
 script = ExtResource("21_er08v")
-_label_child_image_to_be_animated = 3
 
 [node name="options - bottombar" type="TextureRect" parent="Layout_Main_Menu/OPTIONS" unique_id=1437744216]
 offset_left = -503.0
@@ -315,7 +322,6 @@ texture = ExtResource("29_ac87t")
 
 [node name="EXIT" type="Node2D" parent="Layout_Main_Menu" unique_id=904315186]
 script = ExtResource("21_er08v")
-_label_child_image_to_be_animated = 3
 
 [node name="exit - bottombar" type="TextureRect" parent="Layout_Main_Menu/EXIT" unique_id=1248807274]
 offset_left = -443.0
@@ -334,7 +340,6 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("33_0kojl")
 
 [node name="Layout_Save_Select_Menu" type="Control" parent="." unique_id=1484216409]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -600,7 +605,6 @@ _label_theme = ExtResource("36_oxnh8")
 _starting_position_to_set = Vector2(-192, -308)
 
 [node name="Layout_Options_Menu" type="Control" parent="." unique_id=1469466336]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -645,10 +649,14 @@ horizontal_alignment = 1
 script = ExtResource("37_0kojl")
 _label_theme = ExtResource("36_oxnh8")
 
-[node name="HSlider" type="HSlider" parent="Layout_Options_Menu/Volume_Slider_Master" unique_id=725741418]
+[node name="HSlider" type="HSlider" parent="Layout_Options_Menu/Volume_Slider_Master" unique_id=725741418 node_paths=PackedStringArray("_save_manager")]
 layout_mode = 2
+max_value = 1.0
+step = 0.05
 script = ExtResource("45_cfc31")
-_target_bus_name = "Music - Main Menu"
+_save_manager = NodePath("../../../Localscope_Savedata_Manager")
+_target_bus_name = "Master"
+_save_dictionary_key = "_setting_volume_master"
 
 [node name="Volume_Slider_Music" type="VBoxContainer" parent="Layout_Options_Menu" unique_id=261351070]
 custom_minimum_size = Vector2(300, 0)
@@ -669,10 +677,14 @@ horizontal_alignment = 1
 script = ExtResource("37_0kojl")
 _label_theme = ExtResource("36_oxnh8")
 
-[node name="HSlider" type="HSlider" parent="Layout_Options_Menu/Volume_Slider_Music" unique_id=80973797]
+[node name="HSlider" type="HSlider" parent="Layout_Options_Menu/Volume_Slider_Music" unique_id=80973797 node_paths=PackedStringArray("_save_manager")]
 layout_mode = 2
+max_value = 1.0
+step = 0.05
 script = ExtResource("45_cfc31")
-_target_bus_name = "Music - Saves Menu"
+_save_manager = NodePath("../../../Localscope_Savedata_Manager")
+_target_bus_name = "Music"
+_save_dictionary_key = "_setting_volume_music"
 
 [node name="Volume_Slider_Sound_Effects" type="VBoxContainer" parent="Layout_Options_Menu" unique_id=1550653863]
 custom_minimum_size = Vector2(300, 0)
@@ -692,10 +704,14 @@ horizontal_alignment = 1
 script = ExtResource("37_0kojl")
 _label_theme = ExtResource("36_oxnh8")
 
-[node name="HSlider" type="HSlider" parent="Layout_Options_Menu/Volume_Slider_Sound_Effects" unique_id=1301679897]
+[node name="HSlider" type="HSlider" parent="Layout_Options_Menu/Volume_Slider_Sound_Effects" unique_id=1301679897 node_paths=PackedStringArray("_save_manager")]
 layout_mode = 2
+max_value = 1.0
+step = 0.05
 script = ExtResource("45_cfc31")
-_target_bus_name = "Music - Options  MenuMenu"
+_save_manager = NodePath("../../../Localscope_Savedata_Manager")
+_target_bus_name = "Sound Effects"
+_save_dictionary_key = "_setting_volume_sound_effects"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Layout_Options_Menu" unique_id=230891471]
 layout_mode = 0
@@ -743,15 +759,19 @@ offset_bottom = 40.0
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Layout_Options_Menu" unique_id=1342967999]
 layout_mode = 0
-offset_left = -134.0
+offset_left = -98.0
 offset_top = -244.0
-offset_right = 133.0
-offset_bottom = -194.0
+offset_right = 112.0
+offset_bottom = -201.0
 theme = ExtResource("36_oxnh8")
-text = "Under construction..."
+theme_override_font_sizes/normal_font_size = 46
+text = "Options menu"
 fit_content = true
 autowrap_mode = 0
 script = ExtResource("37_0kojl")
+_bbcode_shake_level = 1.0
+_bbcode_tornado_radius = -1.0
+_bbcode_tornado_frequency = -30.0
 _label_theme = ExtResource("36_oxnh8")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=519649836]
