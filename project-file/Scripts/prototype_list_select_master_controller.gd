@@ -59,6 +59,8 @@ extends Control
 
 # These variables are mostly grouped by what general function/purpose they serve in this script.
 
+@export var _navigation_sound : Node
+
 ## --- DEBUGGING FLAGS ---
 # Start using this after commiting. Should be used for non-spammable analysis.
 @export var _flag_developer_printing : bool = false
@@ -246,6 +248,7 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("up"):
 		# _move_cursor_by handles UX and _VBox positioning, _opacity handles animation management
 		_process_pulse_update_visuals_labels_opacity(_process_move_cursor_by(-1), -1)
+		_navigation_sound.playing = true
 		if _flag_developer_printing:
 			print("ue oshimatta!
 				New cursorpos: ", _current_cursor_pos, " New list position: ", _desired_VBox_pos
@@ -255,6 +258,7 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("down"):
 		# also, _move_cursor_by returns true if user goes OOB upwards/downwards for looping effect
 		_process_pulse_update_visuals_labels_opacity(_process_move_cursor_by(+1), +1)
+		_navigation_sound.playing = true
 		if _flag_developer_printing:
 			print("shita oshimatta!
 			New cursorpos: ", _current_cursor_pos, " New list position: ", _desired_VBox_pos

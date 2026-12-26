@@ -34,6 +34,7 @@ var _dummy_variable_that_was_never_designed_to_do_anything
 
 #region - Sound Effects
 @export var sound_effect_bad_option : Node
+@export var sound_effect_navigate : Node
 #endregion
 
 #region - General UX info tracking variables
@@ -62,9 +63,9 @@ var _cursor_pos: int = -999 # This will be set in _ready()
 
 #region - Generic application node references (Only uses nodes in this menu scene)
 ## Used to grab focus from the volume sliders in the options menu; I can't "ungrab" UI nodes' focus.
-@onready var dummy_ui_slider: Node = get_node(
-	"../Generic_Scene_Nodes/Dummy_Slider"
-	) # I'm letting Godot handle UI focus for sliders instead of animating them myself; See docs.
+@export var dummy_ui_slider: Node #= get_node(
+#	"../Generic_Scene_Nodes/Dummy_Slider"
+#	) # I'm letting Godot handle UI focus for sliders instead of animating them myself; See docs.
 # Main menu referenced nodes
 @onready var label_main_menu_start: Node = get_node("../Layout_Main_Menu/START")
 @onready var label_main_menu_options: Node = get_node("../Layout_Main_Menu/OPTIONS")
@@ -235,9 +236,11 @@ func _navigation_handler( # -> void:
 			match _movement_keyword:
 				"up":
 					_set_cursor_position(-1)
+					sound_effect_navigate.playing = true
 					pass
 				"down":
 					_set_cursor_position(+1)
+					sound_effect_navigate.playing = true
 					pass
 				"left":
 					pass
@@ -253,24 +256,30 @@ func _navigation_handler( # -> void:
 					match _cursor_pos:
 						1:
 							_set_cursor_position(0, true)
+							sound_effect_navigate.playing = true
 				"down":
 					match _cursor_pos:
 						0:
 							_set_cursor_position(1, true)
+							sound_effect_navigate.playing = true
 				"left":
 					match _cursor_pos:
 						2:
 							_set_cursor_position(0, true)
+							sound_effect_navigate.playing = true
 						3, 4:
 							_set_cursor_position(-1)
+							sound_effect_navigate.playing = true
 							pass
 					pass
 				"right":
 					match _cursor_pos:
 						0, 1:
 							_set_cursor_position(2, true)
+							sound_effect_navigate.playing = true
 						2, 3:
 							_set_cursor_position(+1)
+							sound_effect_navigate.playing = true
 					pass
 				_:
 					pass
@@ -280,25 +289,72 @@ func _navigation_handler( # -> void:
 			match _movement_keyword:
 				"up":
 					match _cursor_pos:
-						1, 2, 3:
+						# Music slider - NOT Master!
+						1:
+							_set_cursor_position(-1)
+							slider_options_menu_volume_slider_master._is_this_node_active = true
+							slider_options_menu_volume_slider_music._is_this_node_active = false
+							sound_effect_navigate.playing = true
+							pass
+						# Sounds slider
+						2:
+							_set_cursor_position(-1)
+							slider_options_menu_volume_slider_music._is_this_node_active = true
+							slider_options_menu_volume_slider_sound_effects._is_this_node_active = (
+								false
+								)
+							sound_effect_navigate.playing = true
+							#slider_options_menu_volume_slider_master._is_this_node_active = false
+							pass
+						3:
+							slider_options_menu_volume_slider_sound_effects._is_this_node_active = (
+								true
+								)
+							sound_effect_navigate.playing = true
 							_set_cursor_position(-1)
 						4:
-							_set_cursor_position(3, true)
+							slider_options_menu_volume_slider_sound_effects._is_this_node_active = (
+								true
+								)
+							sound_effect_navigate.playing = true
+							_set_cursor_position(2, true)
 					pass
 				"down":
 					match _cursor_pos:
-						0, 1, 2:
+						# Master slider
+						0:
+							slider_options_menu_volume_slider_master._is_this_node_active = false
+							slider_options_menu_volume_slider_music._is_this_node_active = true
 							_set_cursor_position(+1)
+							sound_effect_navigate.playing = true
+						# Music slider
+						1:
+							slider_options_menu_volume_slider_music._is_this_node_active = false
+							slider_options_menu_volume_slider_sound_effects._is_this_node_active = (
+								true
+								)
+							_set_cursor_position(+1)
+							sound_effect_navigate.playing = true
+						# Sounds slider
+						2:
+							slider_options_menu_volume_slider_sound_effects._is_this_node_active = (
+								false
+								)
+							_set_cursor_position(+1)
+							sound_effect_navigate.playing = true
+							dummy_ui_slider.grab_focus()
 					pass
 				"left":
 					match _cursor_pos:
 						4:
 							_set_cursor_position(3, true)
+							sound_effect_navigate.playing = true
 					pass
 				"right":
 					match _cursor_pos:
 						3:
 							_set_cursor_position(4, true)
+							sound_effect_navigate.playing = true
 					pass
 				_:
 					pass
@@ -343,9 +399,10 @@ func _press_the_button_at_current_selection(_cursor_pos_at_time_of_selection : i
 						)
 					_set_cursor_position(_new_cursor_pos, true)
 					_handler_for_buttons_at_current_selection(_cursor_pos)
-					label_main_menu_start.is_hovered = true
-					label_main_menu_options.is_hovered = false
+					label_main_menu_start.is_hovered = false
+					label_main_menu_options.is_hovered = true
 					label_main_menu_exit.is_hovered = false
+					slider_options_menu_volume_slider_master._is_this_node_active = true
 					music_manager._set_desired_volume_with_ease("main", -80.0)
 					music_manager._set_desired_volume_with_ease("options", 0.0)
 					pass
@@ -367,6 +424,7 @@ func _press_the_button_at_current_selection(_cursor_pos_at_time_of_selection : i
 			match _cursor_pos:
 				0:
 					# Delete mode toggle
+					sound_effect_bad_option.playing = true
 					pass
 				1:
 					# Return button
@@ -392,16 +450,34 @@ func _press_the_button_at_current_selection(_cursor_pos_at_time_of_selection : i
 					pass
 				3:
 					# "Reset" button for _options_menu. Pressing will reset saves file for volume.
+					savedata_manager.save_a_default_file() # Maybe I should compartmentalize data.
+					savedata_manager.load_savedata()
+					slider_options_menu_volume_slider_master.current_value = (
+						savedata_manager.current_save_data_dictionary["_setting_volume_master"]
+					)
+					slider_options_menu_volume_slider_music.current_value = (
+						savedata_manager.current_save_data_dictionary["_setting_volume_music"]
+					)
+					slider_options_menu_volume_slider_sound_effects.current_value = (
+						savedata_manager.current_save_data_dictionary[
+							"_setting_volume_sound_effects"
+							]
+					)
 					pass
 				4:
 					# "Back" button for _options_menu. Send the user back to the main menu screen.
 					_root_node.get_node(_available_menu_nodes[_current_menu]).visible = false
 					_current_menu = _available_menu_names[0] # _main_menu
 					_root_node.get_node(_available_menu_nodes[_current_menu]).visible = true
-					var _new_cursor_pos : int = (
-						_menu_layouts_default_starting_cursor_positions[_current_menu]
-						)
-					_set_cursor_position(_new_cursor_pos, true)
+					#var _new_cursor_pos : int = (
+					#	_menu_layouts_default_starting_cursor_positions[_current_menu]
+					#	)
+					#_set_cursor_position(_new_cursor_pos, true)
+					# I'm going to set this to where the options button is instead.
+					_set_cursor_position(1, true)
+					slider_options_menu_volume_slider_master._is_this_node_active = false
+					slider_options_menu_volume_slider_music._is_this_node_active = false
+					slider_options_menu_volume_slider_sound_effects._is_this_node_active = false
 					music_manager._set_desired_volume_with_ease("options", -80.0)
 					music_manager._set_desired_volume_with_ease("main", 0.0)
 					pass
@@ -450,7 +526,11 @@ func _press_cancel_for_current_screen(_current_menu_screen : String) -> void:
 			var _new_cursor_pos : int = (
 				_menu_layouts_default_starting_cursor_positions[_current_menu]
 				)
-			_set_cursor_position(_new_cursor_pos, true)
+			# I'm manually setting this to where I'm expecting the "Options" button to be.
+			_set_cursor_position(1, true)
+			slider_options_menu_volume_slider_master._is_this_node_active = false
+			slider_options_menu_volume_slider_music._is_this_node_active = false
+			slider_options_menu_volume_slider_sound_effects._is_this_node_active = false
 			music_manager._set_desired_volume_with_ease("options", -80.0)
 			music_manager._set_desired_volume_with_ease("main", 0.0)
 			pass
@@ -573,13 +653,11 @@ func _handler_for_buttons_at_current_selection(_cursor_pos_at_time_of_selection 
 						slider_options_menu_volume_slider_sound_effects.grab_focus()
 					pass
 				3:
-					dummy_ui_slider.grab_focus()
 					# "Reset" button (label) animation
 					label_options_menu_reset.is_hovered = true
 					label_options_menu_back.is_hovered = false
 					pass
 				4:
-					dummy_ui_slider.grab_focus()
 					# "Back" button (label) animation
 					label_options_menu_reset.is_hovered = false
 					label_options_menu_back.is_hovered = true

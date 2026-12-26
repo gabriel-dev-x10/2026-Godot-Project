@@ -10,9 +10,10 @@ var _remembered_buttons_cursor_pos : int
 # Save management is important enough that I want to lower the risk of human error by explicitly
 # pointing out what node is responsible for this in-scene.
 @export var _saves_manager_node : Node
-@onready var dummy_control_grabber : Node = get_node(
-	"../Layout/Dummy_Control_Grabber"
-	)
+@export var dummy_control_grabber : Node
+#@onready var dummy_control_grabber : Node = get_node(
+#	"../Layout/Dummy_Control_Grabber"
+#	)
 @onready var slider_test_menu_demo_track_volume : Node = get_node(
 	"../Layout/VBoxContainer/_volume_slider_master"
 	)
@@ -122,6 +123,7 @@ func _navigation_handler(
 							pass
 					pass
 				1, 2, 3:
+					dummy_control_grabber.grab_focus()
 					_cursor_pos = 4
 					label_test_menu_save.is_hovered = false
 					label_test_menu_load.is_hovered = false
@@ -180,7 +182,7 @@ func _navigation_handler(
 		_:
 			printerr("Poorly-handled input!")
 			pass
-	print(_cursor_pos)
+	#print(_cursor_pos)
 	pass
 
 func _press_the_button_at_current_selection(_cursor_pos_at_time_of_selection : int):

@@ -84,7 +84,7 @@ func _ready() -> void:
 	# BUG: I just realized, this elif statement doesn't even make sense. I need a file to compare
 	# against, which should already exist at this point. Thankfully, I don't need to think about
 	# this condition yet.
-	elif _save_file_version != "alpha-01":
+	elif _save_file_version != "alpha_01":
 		# Overwrite the file with defaults. I should make a better system if this project gets big.
 		printerr("menu_main_savedata_manager.gd: _ready():
 			You need to add functionality for different saves!

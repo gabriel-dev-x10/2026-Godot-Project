@@ -9,6 +9,7 @@ extends Node2D
 ## ----------------------------------------------------------------------------
 ##
 ##              PRESS F5 TO RUN THIS PROJECT IN A NEW WINDOW!
+##              F8 TO QUIT, ENTER TO SELECT, SHIFT TO CANCEL.
 ##
 ## ----------------------------------------------------------------------------
 
@@ -32,11 +33,23 @@ extends Node2D
 
 ## CHANGELOG:
 ##   1)
-##       Changed even more file's names as a part of general cleanup, and fixed what I'm pretty
-##       sure were git management mistakes since I'm still learning basic use.
+##        Made a new sound effect for navigating the main menu, and added it to the level select
+##        prototype from around the start of this project.
+##
+##   2)
+##        Fixed the main menu design's options menu with regards to:
+##          - Visuals - HSliders are correct size, and I've fixed a bug from incorrectly setting
+##            cursor position.
+##          - UX - Moving sliders updates relevant savedata, to be reused when entering the scene.
+##          - UX - Pressing option's "Reset" button works, and shows changes immediately.
+##        Also tweaked volumes a little bit to sound more consistent (Not tested with headphones)
+##
+##   3)
+##        Changed even more file's names as a part of general cleanup, and fixed what I'm pretty
+##        sure were git management mistakes since I'm still learning basic use.
 ##       
-##       On the bright side, I'm now experienced enough to know I have bad notes on basic git use.
-##       I'll get to improving that soon.
+##        On the bright side, I'm now experienced enough to know I have bad notes on basic git use.
+##        I'll get to improving that soon.
 
 ##NOTE: A list of stuff for me to study:
 ##   - Using ResourceLoader.exists("path") to account for resource remapping. I've already made up
